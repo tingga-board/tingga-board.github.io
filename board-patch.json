@@ -1,29 +1,29 @@
 {
   "v": 1,
-  "updated": "2026-12-02 06:00",
-  "date": "2026. 12. 02 · WED",
+  "updated": "2026-12-03 06:00",
+  "date": "2026. 12. 03 · THU",
   "weather": {
     "place": "내 지역",
-    "temp": "2°",
-    "range": "/ 15°",
-    "cond": "대체로 흐림 · 미세먼지 좋음 · 밤늦게 비",
-    "next": "내일 비 3~12° · 금 맑음 1~10°"
+    "temp": "11°",
+    "range": "3° / 12°",
+    "cond": "비 · 오전 이슬비 → 오후 맑음 · 미세먼지 좋음",
+    "next": "내일 맑음 1~11° · 토요일 폭우 5~10°"
   },
   "couponTag": "진행 중 2건",
   "coupons": [
     { "value": "10", "unit": "%", "name": "네이버 패션 N배송", "meta": "매일 최대 10% 선착순 쿠폰", "dday": "매일" },
-    { "value": "34", "unit": "장", "name": "컬리 보유 쿠폰", "meta": "만료 임박 없음 · 12/23까지", "dday": "D-21" }
+    { "value": "34", "unit": "장", "name": "컬리 보유 쿠폰", "meta": "만료 임박 없음 · 12/23까지", "dday": "D-20" }
   ],
   "apply": {
     "count": "30+",
     "label": "진행 중 체험단",
     "zero": "당첨 발표 대기",
     "rows": [
-      { "date": "12/02", "name": "네이버 · SSG", "cnt": "5건+" },
       { "date": "12/03", "name": "네이버 · SSG", "cnt": "2건" },
       { "date": "12/04", "name": "레뷰", "cnt": "25건+" },
       { "date": "12/07", "name": "네이버 · 레뷰", "cnt": "3건" },
-      { "date": "12/08", "name": "SSG", "cnt": "1건" }
+      { "date": "12/08", "name": "SSG(티젠)", "cnt": "1건" },
+      { "date": "12/11", "name": "SSG(오뚜기)", "cnt": "1건" }
     ]
   },
   "weekTasks": {
@@ -32,19 +32,19 @@
     "tagClass": "",
     "items": [
       { "icon": "star", "iconColor": "#B45B2E", "title": "반값여행 정산 심사", "desc": "12/01 재제출 완료 · 12/05 마감", "state": "심사중", "kind": "wait" },
-      { "icon": "book", "iconColor": "#6E5FA8", "title": "애드포스트 검수 대기", "desc": "12/01 검수 신청 완료 · 5영업일 내 결과", "state": "검수중", "kind": "wait" },
-      { "icon": "box", "iconColor": "#7E9C72", "title": "보냉백 입고 확인", "desc": "12/02 도착 예정 · 12/03 10시 재고 반영", "state": "12/03", "kind": "todo" }
+      { "icon": "book", "iconColor": "#6E5FA8", "title": "애드포스트 광고 게재", "desc": "12/02 미디어 등록 완료 · blog.naver.com/love41314", "state": "게재중", "kind": "wait" },
+      { "icon": "box", "iconColor": "#7E9C72", "title": "보냉백 입고 확인", "desc": "12/03 10시 점검 · 도착분 재고 합산", "state": "오늘", "kind": "todo" }
     ]
   },
   "strip": [
-    { "dday": "D-0", "color": "b", "date": "12/02 (수)", "title": "네이버·SSG 체험단 발표", "sub": "닥터올가 10시 · 닥터펩티 11시 · SSG 확인" },
-    { "dday": "D-1", "color": "o", "date": "12/03 (목)", "title": "AXA 자동차보험 개시", "sub": "블랙박스 사진 심사 대기 · 티맵 특약 확인" },
-    { "dday": "D-3", "color": "o", "date": "12/05 (토)", "title": "반값여행 정산 최종 마감", "sub": "재제출 심사 대기 · 포인트 사용은 12/31까지" }
+    { "dday": "D-0", "color": "b", "date": "12/03 (목)", "title": "AXA 자동차보험 개시", "sub": "보냉백 입고 10시 · 후르디아 발표 09시 · 뻥칩 발표" },
+    { "dday": "D-2", "color": "o", "date": "12/05 (토)", "title": "반값여행 정산 최종 마감", "sub": "재제출 심사 대기 · 포인트 사용은 12/31까지" },
+    { "dday": "D-5", "color": "g", "date": "12/08 (월)", "title": "사진 일정 주간 갱신", "sub": "photoTag 12/01 – 12/07 유지" }
   ],
   "bills": {
     "tag": "12월 명세서 대기"
   },
   "photoTag": "12/01 – 12/07",
   "photoDone": [],
-  "foot": "2026-12-02 아침 브리핑 반영"
+  "foot": "2026-12-03 아침 브리핑 반영"
 }
