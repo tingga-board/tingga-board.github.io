@@ -1069,7 +1069,7 @@ function decryptWith(key) {
    board-patch.json을 읽어 화이트리스트 필드만 덮어쓴다. 실패하면 원본 그대로. */
 var PATCH_URL = "./board-patch.json";
 var PATCH_KEYS = ["date", "headline", "lede", "chips", "weather", "coupons", "couponTag",
-  "apply", "weekTasks", "strip", "foot", "photoTag", "photoDone"];
+  "apply", "weekTasks", "strip", "foot", "photoTag", "photoDone", "photoShorts", "photoBlog"];
 var BASE = null, patchAt = 0;
 
 function patchCopy(o) {
@@ -1865,6 +1865,8 @@ function photoHTML(d) {
   var now = new Date();
   var today = (now.getMonth() + 1) + "/" + now.getDate();
   var done = (d && d.photoDone) || [];
+  var shorts = (d && Array.isArray(d.photoShorts)) ? d.photoShorts : PHOTO_SHORTS;
+  var blog = (d && Array.isArray(d.photoBlog)) ? d.photoBlog : PHOTO_BLOG;
   return '<div class="card wide">' +
     '<div class="card-head mid">' +
       '<span class="hicon emoji">📸</span>' +
@@ -1875,12 +1877,12 @@ function photoHTML(d) {
       '<div class="shots-col">' +
         '<div class="shots-head"><span class="st">🎬 유튜브 쇼츠</span>' +
           '<span class="when">매일 10시대</span></div>' +
-        photoRows(PHOTO_SHORTS, today, done) +
+        photoRows(shorts, today, done) +
       '</div>' +
       '<div class="shots-col alt">' +
         '<div class="shots-head"><span class="st">📝 네이버 블로그</span>' +
-          '<span class="when">월·수 9시대 임시저장</span></div>' +
-        photoRows(PHOTO_BLOG, today, done) +
+          '<span class="when">월·수 9시대 원고함</span></div>' +
+        photoRows(blog, today, done) +
       '</div>' +
     '</div>' +
   '</div>';
