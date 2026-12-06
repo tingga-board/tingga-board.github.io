@@ -525,8 +525,8 @@
   .pweek, .pcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .pweek { margin-bottom: 4px; }
   .pweek span { text-align: center; font-size: 10.5px; font-weight: 800; color: #B09C82; padding: 1px 0; }
-  .pweek span:nth-child(6) { color: #93A6BC; }
-  .pweek span:nth-child(7) { color: #C2838F; }
+  .pweek span:nth-child(1) { color: #C2838F; }
+  .pweek span:nth-child(7) { color: #93A6BC; }
 
   .pday {
     position: relative; min-height: 50px; padding: 5px 2px 4px;
@@ -2046,7 +2046,7 @@ function pSumHTML(info) {
 function pGridHTML(info) {
   var y = PVIEW.y, m = PVIEW.m;
   var tk = dayKey(new Date());
-  var pad = (new Date(y, m, 1).getDay() + 6) % 7;
+  var pad = new Date(y, m, 1).getDay();
   var total = new Date(y, m + 1, 0).getDate();
   var exStart = info.next, exEnd = info.next ? pAdd(info.next, info.len - 1) : null;
   var fertA = info.ovu ? pAdd(info.ovu, -5) : null;
@@ -2172,7 +2172,7 @@ function periodHTML() {
         '<div class="pmonth" id="pMonth"></div>' +
         '<button class="pnav" type="button" id="pNext" aria-label="다음 달">›</button>' +
       '</div>' +
-      '<div class="pweek" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>' +
+      '<div class="pweek" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>' +
       '<div class="pcal-grid" id="pGrid" role="group" aria-label="생리 달력"></div>' +
       '<div class="plegend">' +
         '<span><i class="lg per"></i>생리</span>' +
