@@ -15,6 +15,45 @@
   ],
   "receipts": [
     {
+      "id": "rcpt_20261207_easybuy",
+      "date": "2026-12-07",
+      "store": "이지바이 봉담점",
+      "total": 47910,
+      "items": [
+        { "name": "안심신선마트킹특란킹 30구", "unitPrice": 6590, "qty": 5, "amount": 32950 },
+        { "name": "맛있는 딸기(다라) 1다라", "unitPrice": 9900, "qty": 1, "amount": 9900 },
+        { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 1, "amount": 600 },
+        { "name": "알배기배추 1통/2통", "unitPrice": 2480, "qty": 1, "amount": 2480 },
+        { "name": "사조/순살사각어묵 200g", "unitPrice": 1980, "qty": 1, "amount": 1980 }
+      ]
+    },
+    {
+      "id": "rcpt_20261208_easybuy",
+      "date": "2026-12-08",
+      "store": "이지바이 봉담점",
+      "total": 12100,
+      "items": [
+        { "name": "보성 밀떡볶이(별대) 4kg", "unitPrice": 6980, "qty": 1, "amount": 6980 },
+        { "name": "견출지 10-201 적색", "unitPrice": 900, "qty": 1, "amount": 900 },
+        { "name": "사조/부산어묵얇은사각 200g", "unitPrice": 1240, "qty": 1, "amount": 1240 },
+        { "name": "DW)가는대나무요지1P 원형", "unitPrice": 1000, "qty": 1, "amount": 1000 },
+        { "name": "깐대파", "unitPrice": 1980, "qty": 1, "amount": 1980 }
+      ]
+    },
+    {
+      "id": "rcpt_20261209_traders",
+      "date": "2026-12-09",
+      "store": "트레이더스 수원화서점",
+      "total": 178120,
+      "items": [
+        { "name": "프리미엄 사누끼우동", "unitPrice": 6480, "qty": 1, "amount": 6480 },
+        { "name": "캐나다냉장삼겹살", "unitPrice": 31010, "qty": 1, "amount": 31010 },
+        { "name": "미국산냉장다짐육", "unitPrice": 23000, "qty": 1, "amount": 23000 },
+        { "name": "무농약 팽이버섯 3입", "unitPrice": 2980, "qty": 1, "amount": 2980 },
+        { "name": "무항한우등심1+", "unitPrice": 134650, "qty": 1, "amount": 134650 }
+      ]
+    },
+    {
       "id": "rcpt_20261215_daiso",
       "date": "2026-12-15",
       "store": "다이소 이마트화성봉담점",
