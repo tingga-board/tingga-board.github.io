@@ -149,7 +149,7 @@
 
   /* ── 개인 보드 섹션 그리드 (복약 · 할 일 · 카드값 · 모은 돈 · 쿠폰 · 날씨) ── */
   .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
-  .sections > .card { margin-bottom: 0; display: flex; flex-direction: column; }
+  .sections > .card { margin-bottom: 0; display: flex; flex-direction: column; min-width: 0; }
   .sections.tight { margin-top: 0; }
   .extra { margin-top: 30px; }
 
@@ -737,6 +737,7 @@
   }
   .fbbtn[aria-expanded="true"] { background: #FBF0DA; border-color: #F2E0BD; color: #A9782F; }
   .fbbtn.solid { background: linear-gradient(100deg, #F4D39C, #E9B765); border-color: #E3C087; color: #5A3B12; }
+  .fbbtn[disabled] { opacity: .45; cursor: default; transform: none; }
   .fbbtn:active { transform: translateY(1px); }
   .fbbtn:focus-visible { outline: 2px solid #C98B3C; outline-offset: 2px; }
   .fbpanel { margin-top: 11px; padding: 12px; background: #FDF8EF; border: 1px solid #F1E5D2; border-radius: 14px; }
@@ -779,6 +780,52 @@
     text-decoration: underline; text-underline-offset: 2px;
   }
   .fbfoot { margin-top: 10px; font-size: 10.5px; color: #B3A48E; line-height: 1.6; letter-spacing: -.1px; }
+
+  /* ── ⛺ 캠핑 탭 (기기 저장) ─────────────────── */
+  .cp-sub { font-size: 11px; color: #B3A48E; margin: -9px 0 12px; letter-spacing: -.1px; line-height: 1.5; }
+  .cp-sec + .cp-sec { margin-top: 6px; border-top: 1px dashed #F3E8D6; }
+  .cp-shead { display: flex; align-items: center; gap: 8px; padding: 11px 0 3px; }
+  .cp-sname { font-size: 13px; font-weight: 800; color: #453322; letter-spacing: -.2px; }
+  .cp-cnt {
+    font-size: 10.5px; font-weight: 800; color: #8E5F1C; font-variant-numeric: tabular-nums;
+    background: #FBF0DA; border: 1px solid #F2E0BD; border-radius: 8px; padding: 2px 7px;
+  }
+  .cp-cnt.none { color: #B3A48E; background: #FBF7EF; border-color: #EFE6D6; }
+  .cp-row { display: grid; grid-template-columns: 25px 1fr 26px; align-items: center; gap: 9px; padding: 7px 0; }
+  .cp-row + .cp-row { border-top: 1px solid #F8F1E4; }
+  .cp-row .fbname { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.42; word-break: break-word; }
+  .cp-row.done .fbname { color: #4E6B43; text-decoration: line-through; text-decoration-color: #CBD8C2; }
+  .cp-empty { font-size: 12px; color: #B0A08A; padding: 9px 2px 3px; line-height: 1.6; }
+  .cp-add { display: flex; align-items: center; gap: 7px; margin-top: 9px; }
+  .cp-add input {
+    flex: 1; min-width: 0; font: inherit; font-size: 13px; font-weight: 600; color: #443322;
+    background: #FFFDF8; border: 1px solid #EFE2CC; border-radius: 11px; padding: 8px 11px;
+    -webkit-appearance: none;
+  }
+  .cp-add input::placeholder { color: #C6B69C; font-weight: 600; }
+  .cp-add input:focus { outline: none; border-color: #DDBE8F; box-shadow: 0 0 0 3px rgba(201,139,60,.13); }
+  .cp-add .fbbtn { flex: none; padding: 8px 13px; }
+  /* 3일 메뉴 */
+  .cp-day { padding: 11px 0 3px; }
+  .cp-day + .cp-day { border-top: 1px dashed #F3E8D6; }
+  .cp-dhead { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .cp-dname {
+    font-size: 11.5px; font-weight: 800; color: #8E5F1C;
+    background: #FBF0DA; border: 1px solid #F2E0BD; border-radius: 8px; padding: 3px 9px; white-space: nowrap;
+  }
+  .cp-dmeta { margin-left: auto; font-size: 10.5px; font-weight: 700; color: #B3A48E; font-variant-numeric: tabular-nums; }
+  .cp-meals { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .cp-meal {
+    display: block; min-width: 0; overflow: hidden; background: #FFFDF8;
+    border: 1px solid #EFE2CC; border-radius: 12px; padding: 7px 10px 8px; cursor: text;
+  }
+  .cp-meal .lbl { display: block; font-size: 10.5px; font-weight: 800; color: #A9782F; letter-spacing: -.1px; margin-bottom: 1px; }
+  .cp-meal input {
+    display: block; width: 100%; font: inherit; font-size: 13px; font-weight: 600; color: #443322;
+    background: transparent; border: 0; outline: none; padding: 1px 0; -webkit-appearance: none;
+  }
+  .cp-meal input::placeholder { color: #C6B69C; font-weight: 600; }
+  .cp-meal:focus-within { border-color: #DDBE8F; box-shadow: 0 0 0 3px rgba(201,139,60,.13); }
 
   /* ── 영수증 탭 (상품별 최저가 비교 · 영수증별 내역) ────────── */
   .rc-sub { font-size: 11.5px; color: #A4937A; margin: -8px 0 14px; line-height: 1.55; letter-spacing: -.1px; }
@@ -923,14 +970,19 @@
   }
   .curl { font-size: 12px; color: #8E7C64; margin-top: 20px; }
 
-  /* ── 상단 탭 (오늘 · 돈·지출 · 사진·블로그 · 생리 · 영수증) ────────── */
+  /* ── 상단 탭 (오늘 · 돈·지출 · 사진·블로그 · 생리 · 영수증 · 캠핑) ────── */
   .tabs {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 32;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* 탭이 6개라 폭이 모자란 폰에서는 잘리지 않고 옆으로 밀린다 */
+    display: flex;
     gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
     padding: 6px;
     margin: 0 auto 22px;
     max-width: 520px;
@@ -941,11 +993,13 @@
     border-radius: 20px;
     box-shadow: 0 14px 26px -22px rgba(120, 88, 46, .7), 0 1px 0 #fff inset;
   }
+  .tabs::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .tab {
     font: inherit;
     font-size: 13px; font-weight: 700; letter-spacing: -.3px;
     display: flex; align-items: center; justify-content: center;
-    min-width: 0; min-height: 42px; padding: 0 4px;
+    /* 라벨이 잘리지 않도록 줄이지 않고, 남는 폭은 고르게 나눠 갖는다 */
+    flex: 1 0 auto; min-height: 42px; padding: 0 8px;
     color: #8B7457; background: transparent;
     border: 1px solid transparent; border-radius: 14px;
     cursor: pointer; white-space: nowrap;
@@ -986,7 +1040,7 @@
   }
   @media (max-width: 440px) {
     .tabs { gap: 4px; padding: 5px; border-radius: 17px; margin-bottom: 16px; }
-    .tab { font-size: 11.5px; letter-spacing: -.5px; min-height: 41px; padding: 0 1px; }
+    .tab { font-size: 11.5px; letter-spacing: -.5px; min-height: 41px; padding: 0 4px; }
     body { padding: 16px 13px 34px; padding-top: max(18px, calc(env(safe-area-inset-top) + 10px)); padding-left: max(13px, env(safe-area-inset-left)); padding-right: max(13px, env(safe-area-inset-right)); }
     .banner { padding: 21px 18px 20px; border-radius: 22px; }
     .eyebrow { font-size: 11px; letter-spacing: .13em; }
@@ -1844,6 +1898,410 @@ function fixedInit() {
     fbSave(); fbRender();
   });
   fbRender();
+}
+
+/* ══════════════════════════════════════════════
+   ⛺ 캠핑 탭 — 캠핑장 냉장고 · 챙겨갈 리스트 · 3일 캠핑 메뉴
+   재료·체크·메뉴는 오직 이 기기
+   localStorage(todayboard_camping_v1)에만 둔다.
+   index.html과 board-patch.json에는 무엇을 넣었는지 남기지 않는다.
+   ══════════════════════════════════════════ */
+var CAMP_KEY = "todayboard_camping_v1";
+var CAMP = null, CAMP_UNDO = null, CAMP_UNDO_T = null;
+var CAMP_SECTIONS = [
+  { id: "cold",   label: "냉장", ph: "예) 버터, 달걀, 우유" },
+  { id: "frozen", label: "냉동", ph: "예) 삼겹살, 만두" }
+];
+var CAMP_DAYS = [
+  { id: "d1", label: "1일차" },
+  { id: "d2", label: "2일차" },
+  { id: "d3", label: "3일차" }
+];
+var CAMP_MEALS = [
+  { id: "b", label: "아침", ph: "예) 토스트" },
+  { id: "l", label: "점심", ph: "예) 김치찌개" },
+  { id: "d", label: "저녁", ph: "예) 삼겹살" },
+  { id: "s", label: "간식 · 야식", ph: "예) 마시멜로" }
+];
+
+function campId() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+function campText(v, max) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max || 40); }
+function campCleanList(arr) {
+  var out = [], seen = {};
+  (Array.isArray(arr) ? arr : []).forEach(function (it) {
+    if (!it || typeof it !== "object") return;
+    var text = campText(it.text, 40);
+    if (!text) return;
+    var id = typeof it.id === "string" && it.id ? it.id.slice(0, 24) : campId();
+    if (seen[id]) id = campId();
+    seen[id] = true;
+    out.push({ id: id, text: text, done: !!it.done });
+  });
+  return out;
+}
+/* 저장된 값을 읽을 때마다 모양을 다듬는다. 모르는 값은 버리고 빈 칸을 채운다. */
+function campClean(raw) {
+  raw = raw && typeof raw === "object" ? raw : {};
+  var f = raw.fridge && typeof raw.fridge === "object" ? raw.fridge : {};
+  var out = {
+    v: 1,
+    fridge: { cold: campCleanList(f.cold), frozen: campCleanList(f.frozen) },
+    pack: campCleanList(raw.pack),
+    menu: {}
+  };
+  var m = raw.menu && typeof raw.menu === "object" ? raw.menu : {};
+  CAMP_DAYS.forEach(function (day) {
+    var src = m[day.id] && typeof m[day.id] === "object" ? m[day.id] : {};
+    var rec = {};
+    CAMP_MEALS.forEach(function (meal) { rec[meal.id] = campText(src[meal.id], 60); });
+    out.menu[day.id] = rec;
+  });
+  return out;
+}
+function campLoad() {
+  var raw = null;
+  try { raw = localStorage.getItem(CAMP_KEY); } catch (e) {}
+  var s = null;
+  if (raw) { try { s = JSON.parse(raw); } catch (e) { s = null; } }
+  return campClean(s);
+}
+function campSave() {
+  if (!CAMP) return false;
+  CAMP = campClean(CAMP);
+  try { localStorage.setItem(CAMP_KEY, JSON.stringify(CAMP)); return true; }
+  catch (e) { return false; }
+}
+function campList(id) {
+  if (!CAMP) return null;
+  if (id === "pack") return CAMP.pack;
+  if (id === "cold") return CAMP.fridge.cold;
+  if (id === "frozen") return CAMP.fridge.frozen;
+  return null;
+}
+
+/* ── 화면 ─────────────────────────────────── */
+function campRowHTML(listId, it) {
+  return '<div class="cp-row' + (it.done ? ' done' : '') + '" data-list="' + listId + '" data-id="' + esc(it.id) + '">' +
+    '<button class="fbcheck' + (it.done ? ' on' : '') + '" type="button" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') +
+      '" aria-label="' + esc(it.text) + (listId === 'pack' ? ' 챙김' : ' 사용') + ' 표시">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l4.9 4.9 9.9-10.4"/></svg></button>' +
+    '<button class="fbname" type="button" data-edit="1" aria-label="' + esc(it.text) + ', 내용 고치기">' + esc(it.text) + '</button>' +
+    '<button class="fbdel" type="button" aria-label="' + esc(it.text) + ' 삭제">&times;</button>' +
+  '</div>';
+}
+function campEmptyText(listId) {
+  if (listId === "pack") return "아직 챙길 것이 없어요.<br>아래 칸에 하나씩 더해 보세요.";
+  if (listId === "cold") return "냉장칸에 넣은 재료가 없어요. 아래 칸에 더해 보세요.";
+  return "냉동칸에 넣은 재료가 없어요. 아래 칸에 더해 보세요.";
+}
+
+function campFridgeHTML() {
+  var secs = CAMP_SECTIONS.map(function (s) {
+    return '<div class="cp-sec">' +
+      '<div class="cp-shead"><span class="cp-sname">' + s.label + '</span>' +
+        '<span class="cp-cnt none" id="cpCnt-' + s.id + '">0개</span></div>' +
+      '<div id="cpList-' + s.id + '"></div>' +
+      '<form class="cp-add" data-add="' + s.id + '">' +
+        '<input id="cpIn-' + s.id + '" maxlength="40" placeholder="' + s.ph + '" aria-label="' + s.label + ' 재료 추가" autocomplete="off">' +
+        '<button class="fbbtn solid" type="submit">추가</button>' +
+      '</form>' +
+    '</div>';
+  }).join("");
+  return '<div class="card" id="campFridge">' +
+    '<div class="card-head mid"><span class="hicon emoji">🧊</span><h3>캠핑장 냉장고</h3>' +
+      '<span class="tag" id="cpFridgeTag">비어 있음</span></div>' +
+    '<div class="cp-sub">이 기기에만 저장 · 쓰거나 다 먹은 건 체크해 두세요</div>' +
+    secs +
+    '<div class="fbacts"><button class="fbbtn" type="button" id="cpFridgeReset">체크 전체 해제</button></div>' +
+    '<div class="fbfoot">재료 이름을 누르면 그 자리에서 고칠 수 있고, &times;는 지우기예요.</div>' +
+  '</div>';
+}
+
+function campPackHTML() {
+  return '<div class="card" id="campPack">' +
+    '<div class="card-head mid"><span class="hicon emoji">🎒</span><h3>챙겨갈 리스트</h3>' +
+      '<span class="tag" id="cpPackTag">비어 있음</span></div>' +
+    '<div class="cp-sub">이 기기에만 저장 · 다음 캠핑에 그대로 다시 써요</div>' +
+    '<div id="cpList-pack"></div>' +
+    '<form class="cp-add" data-add="pack">' +
+      '<input id="cpIn-pack" maxlength="40" placeholder="예) 릴선, 장작, 우비" aria-label="챙겨갈 것 추가" autocomplete="off">' +
+      '<button class="fbbtn solid" type="submit">추가</button>' +
+    '</form>' +
+    '<div class="fbacts"><button class="fbbtn" type="button" id="cpPackReset">체크 전체 해제</button></div>' +
+    '<div class="fbfoot">이름을 누르면 고칠 수 있어요. 다음 캠핑을 준비할 때 <b>체크 전체 해제</b>를 눌러 주세요.</div>' +
+  '</div>';
+}
+
+function campMenuHTML() {
+  var days = CAMP_DAYS.map(function (day) {
+    var meals = CAMP_MEALS.map(function (m) {
+      return '<label class="cp-meal"><span class="lbl">' + m.label + '</span>' +
+        '<input type="text" maxlength="60" size="8" data-day="' + day.id + '" data-meal="' + m.id + '"' +
+        ' placeholder="' + m.ph + '" aria-label="' + day.label + ' ' + m.label + ' 메뉴" autocomplete="off"></label>';
+    }).join("");
+    return '<div class="cp-day"><div class="cp-dhead"><span class="cp-dname">' + day.label + '</span>' +
+      '<span class="cp-dmeta" id="cpDayMeta-' + day.id + '"></span></div>' +
+      '<div class="cp-meals">' + meals + '</div></div>';
+  }).join("");
+  return '<div class="card wide" id="campMenu">' +
+    '<div class="card-head mid"><span class="hicon emoji">🍽️</span><h3>3일 캠핑 메뉴</h3>' +
+      '<span class="tag" id="cpMenuTag">비어 있음</span></div>' +
+    '<div class="cp-sub">이 기기에만 저장 · 적는 대로 바로 저장돼요</div>' +
+    days +
+    '<div class="fbundo" id="cpMenuUndo"><span id="cpMenuUndoTxt"></span>' +
+      '<button type="button" id="cpMenuUndoBtn">되돌리기</button></div>' +
+    '<div class="fbacts"><button class="fbbtn" type="button" id="cpMenuClear">메뉴 전체 비우기</button></div>' +
+    '<div class="fbfoot">칸을 눌러 바로 적으면 자동으로 저장돼요. 캠핑이 끝나면 <b>메뉴 전체 비우기</b>로 다음 메뉴를 적어요.</div>' +
+  '</div>';
+}
+
+function campHTML() {
+  return '<div class="sections">' + campFridgeHTML() + campPackHTML() + campMenuHTML() + '</div>';
+}
+
+/* ── 다시 그리기 ───────────────────────────── */
+function campRenderList(listId) {
+  var list = campList(listId), box = $("cpList-" + listId);
+  if (!list || !box) return;
+  box.innerHTML = list.length
+    ? list.map(function (it) { return campRowHTML(listId, it); }).join("")
+    : '<div class="cp-empty">' + campEmptyText(listId) + '</div>';
+  var cnt = $("cpCnt-" + listId);
+  if (cnt) {
+    cnt.textContent = list.length + "개";
+    cnt.className = "cp-cnt" + (list.length ? "" : " none");
+  }
+  campRenderTags();
+}
+function campRenderTags() {
+  if (!CAMP) return;
+  var n = CAMP.fridge.cold.length + CAMP.fridge.frozen.length;
+  var ft = $("cpFridgeTag");
+  if (ft) { ft.textContent = n ? "총 " + n + "개" : "비어 있음"; ft.className = "tag" + (n ? "" : ""); }
+  var pk = CAMP.pack, done = 0;
+  pk.forEach(function (it) { if (it.done) done++; });
+  var pt = $("cpPackTag");
+  if (pt) {
+    pt.textContent = pk.length ? "챙김 " + done + "/" + pk.length : "비어 있음";
+    pt.className = "tag" + (pk.length && done === pk.length ? " done" : "");
+  }
+  /* 누를 게 없을 때는 전체 해제 버튼을 잠근다 */
+  var fDone = 0;
+  CAMP.fridge.cold.concat(CAMP.fridge.frozen).forEach(function (it) { if (it.done) fDone++; });
+  var fr = $("cpFridgeReset");
+  if (fr) fr.disabled = !fDone;
+  var pr = $("cpPackReset");
+  if (pr) pr.disabled = !done;
+}
+function campMenuFilled(dayId) {
+  var rec = (CAMP && CAMP.menu && CAMP.menu[dayId]) || {}, n = 0;
+  CAMP_MEALS.forEach(function (m) { if (rec[m.id]) n++; });
+  return n;
+}
+function campRenderMenuTag() {
+  if (!CAMP) return;
+  var n = 0;
+  CAMP_DAYS.forEach(function (day) { n += campMenuFilled(day.id); });
+  var tag = $("cpMenuTag");
+  if (tag) { tag.textContent = n ? n + "/12칸 적음" : "비어 있음"; tag.className = "tag" + (n ? "" : ""); }
+  var clr = $("cpMenuClear");
+  if (clr) clr.disabled = !n;
+  CAMP_DAYS.forEach(function (day) {
+    var meta = $("cpDayMeta-" + day.id), f = campMenuFilled(day.id);
+    if (meta) meta.textContent = f ? f + "/4칸" : "";
+  });
+}
+function campRenderMenu() {
+  if (!CAMP) return;
+  CAMP_DAYS.forEach(function (day) {
+    var rec = CAMP.menu[day.id] || {};
+    CAMP_MEALS.forEach(function (m) {
+      var inp = document.querySelector('#campMenu input[data-day="' + day.id + '"][data-meal="' + m.id + '"]');
+      if (inp) inp.value = rec[m.id] || "";
+    });
+  });
+  campRenderMenuTag();
+}
+function campRenderAll() {
+  campRenderList("cold");
+  campRenderList("frozen");
+  campRenderList("pack");
+  campRenderMenu();
+}
+
+/* ── 체크 · 고치기 · 지우기 ─────────────────── */
+function campFind(listId, id) {
+  var list = campList(listId);
+  if (!list) return null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function campToggle(listId, id) {
+  var it = campFind(listId, id);
+  if (!it) return;
+  it.done = !it.done;
+  campSave(); campRenderList(listId);
+}
+function campDelete(listId, id) {
+  var list = campList(listId);
+  if (!list) return;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id !== id) continue;
+    list.splice(i, 1);
+    campSave(); campRenderList(listId);
+    return;
+  }
+}
+function campStartEdit(btn, listId, id) {
+  var it = campFind(listId, id);
+  if (!it || !btn.parentNode) return;
+  var inp = document.createElement("input");
+  inp.type = "text";
+  inp.className = "fbnamein";
+  inp.maxLength = 40;
+  inp.value = it.text;
+  inp.setAttribute("aria-label", it.text + " 내용 고치기");
+  var finish = function (keep) {
+    if (!inp.parentNode) return;
+    inp.onblur = null;
+    var v = campText(inp.value, 40);
+    if (keep && v) it.text = v;
+    campSave(); campRenderList(listId);
+  };
+  inp.onkeydown = function (e) {
+    if (e.key === "Enter") { e.preventDefault(); finish(true); }
+    else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+  };
+  inp.onblur = function () { finish(true); };
+  btn.parentNode.replaceChild(inp, btn);
+  try { inp.focus(); inp.select(); } catch (e) {}
+}
+function campAdd(listId, form) {
+  var list = campList(listId);
+  if (!list || !form) return;
+  var inp = form.querySelector("input");
+  if (!inp) return;
+  var text = campText(inp.value, 40);
+  if (!text) { try { inp.focus(); } catch (e) {} return; }
+  if (list.length >= 80) return;
+  list.push({ id: campId(), text: text, done: false });
+  inp.value = "";
+  campSave(); campRenderList(listId);
+  try { inp.focus(); } catch (e) {}
+}
+function campResetChecks(scope) {
+  if (!CAMP) return;
+  if (scope === "fridge") {
+    CAMP_SECTIONS.forEach(function (s) { campList(s.id).forEach(function (it) { it.done = false; }); });
+    campSave();
+    campRenderList("cold"); campRenderList("frozen");
+  } else {
+    CAMP.pack.forEach(function (it) { it.done = false; });
+    campSave(); campRenderList("pack");
+  }
+}
+
+/* ── 3일 메뉴: 적는 대로 저장 · 전체 비우기 · 되돌리기 ── */
+function campMenuSet(dayId, mealId, value) {
+  if (!CAMP.menu[dayId]) CAMP.menu[dayId] = {};
+  CAMP.menu[dayId][mealId] = String(value == null ? "" : value).slice(0, 60);
+}
+function campHideMenuUndo() {
+  clearTimeout(CAMP_UNDO_T);
+  CAMP_UNDO = null;
+  var box = $("cpMenuUndo");
+  if (box) box.classList.remove("show");
+}
+function campClearMenu() {
+  if (!CAMP) return;
+  var any = false;
+  CAMP_DAYS.forEach(function (day) { if (campMenuFilled(day.id)) any = true; });
+  if (!any) return;
+  var backup = {};
+  CAMP_DAYS.forEach(function (day) {
+    var rec = CAMP.menu[day.id] || {}, cp = {};
+    CAMP_MEALS.forEach(function (m) { cp[m.id] = rec[m.id] || ""; });
+    backup[day.id] = cp;
+  });
+  CAMP_UNDO = backup;
+  CAMP_DAYS.forEach(function (day) {
+    CAMP.menu[day.id] = {};
+    CAMP_MEALS.forEach(function (m) { CAMP.menu[day.id][m.id] = ""; });
+  });
+  campSave(); campRenderMenu();
+  var box = $("cpMenuUndo"), txt = $("cpMenuUndoTxt");
+  if (box) {
+    if (txt) txt.textContent = "3일 메뉴를 비웠어요";
+    box.classList.add("show");
+    clearTimeout(CAMP_UNDO_T);
+    CAMP_UNDO_T = setTimeout(campHideMenuUndo, 8000);
+  }
+}
+function campUndoMenu() {
+  if (!CAMP_UNDO || !CAMP) return;
+  CAMP_DAYS.forEach(function (day) {
+    if (CAMP_UNDO[day.id]) CAMP.menu[day.id] = CAMP_UNDO[day.id];
+  });
+  campHideMenuUndo();
+  campSave(); campRenderMenu();
+}
+
+/* ── 입력·클릭 연결 ─────────────────────────── */
+function campClick(e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var row = t.closest(".cp-row");
+  if (row) {
+    var listId = row.getAttribute("data-list"), id = row.getAttribute("data-id");
+    if (t.closest(".fbcheck")) { campToggle(listId, id); return; }
+    if (t.closest(".fbdel")) { campDelete(listId, id); return; }
+    if (t.closest(".fbname")) { campStartEdit(t.closest(".fbname"), listId, id); return; }
+    return;
+  }
+  if (t.closest("#cpFridgeReset")) { campResetChecks("fridge"); return; }
+  if (t.closest("#cpPackReset")) { campResetChecks("pack"); return; }
+  if (t.closest("#cpMenuClear")) { campClearMenu(); return; }
+  if (t.closest("#cpMenuUndoBtn")) { campUndoMenu(); return; }
+}
+function campSubmit(e) {
+  var f = e.target;
+  if (!f || !f.getAttribute) return;
+  var listId = f.getAttribute("data-add");
+  if (!listId) return;
+  e.preventDefault();
+  campAdd(listId, f);
+}
+function campInput(e) {
+  var t = e.target;
+  if (!t || !t.getAttribute) return;
+  var day = t.getAttribute("data-day"), meal = t.getAttribute("data-meal");
+  if (!day || !meal || !CAMP) return;
+  campMenuSet(day, meal, t.value);
+  campSave();
+  campRenderMenuTag();
+}
+/* 칸을 벗어나면 앞뒤 공백을 정리해 저장한다 */
+function campBlur(e) {
+  var t = e.target;
+  if (!t || !t.getAttribute) return;
+  var day = t.getAttribute("data-day"), meal = t.getAttribute("data-meal");
+  if (!day || !meal || !CAMP) return;
+  var v = campText(t.value, 60);
+  if (t.value !== v) t.value = v;
+  campMenuSet(day, meal, v);
+  campSave();
+  campRenderMenuTag();
+}
+
+function campInit() {
+  CAMP = campLoad();
+  var pane = $("pane-camp");
+  if (!pane) return;
+  pane.addEventListener("click", campClick);
+  pane.addEventListener("submit", campSubmit);
+  pane.addEventListener("input", campInput);
+  pane.addEventListener("focusout", campBlur);
+  campRenderAll();
 }
 
 /* ══════════════════════════════════════════════
@@ -3099,15 +3557,16 @@ function stripHTML(d) {
   return cards ? '<div class="strip">' + cards + '</div>' : '';
 }
 
-/* ── 상단 탭: 오늘 · 돈·지출 · 사진·블로그 · 생리 · 영수증 ─────────────
-   다섯 화면을 처음부터 다 그려 두고, 탭을 누르면 hidden만 바꾼다.
+/* ── 상단 탭: 오늘 · 돈·지출 · 사진·블로그 · 생리 · 영수증 · 캠핑 ─────────
+   여섯 화면을 처음부터 다 그려 두고, 탭을 누르면 hidden만 바꾼다.
    (숨은 화면의 입력·달력·모달 바인딩도 그대로 살아 있게 하려고) */
 var TABS = [
   { id: "today",  label: "오늘" },
   { id: "money",  label: "돈·지출" },
   { id: "media",  label: "사진·블로그" },
   { id: "period", label: "생리" },
-  { id: "receipt", label: "🧾 영수증" }
+  { id: "receipt", label: "🧾 영수증" },
+  { id: "camp",   label: "⛺ 캠핑" }
 ];
 var curTab = "today";
 
@@ -3140,6 +3599,15 @@ function selectTab(id, focus) {
       btn.setAttribute("aria-selected", on ? "true" : "false");
       btn.setAttribute("tabindex", on ? "0" : "-1");
       if (on && focus) { try { btn.focus(); } catch (e) {} }
+      /* 폰 폭이 아주 좌을 때는 탭 바가 옆으로 밀리므로 고른 탭을 보이게 한다 */
+      if (on) {
+        var nav = $("tabs");
+        if (nav && nav.scrollWidth > nav.clientWidth + 1) {
+          var b1 = btn.offsetLeft, b2 = b1 + btn.offsetWidth;
+          if (b1 < nav.scrollLeft) nav.scrollLeft = Math.max(0, b1 - 8);
+          else if (b2 > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = b2 - nav.clientWidth + 8;
+        }
+      }
     }
     if (pane) pane.hidden = !on;
   });
@@ -3170,7 +3638,8 @@ function bindTabs() {
    돈·지출: 카드값 · 매달 고정지출 · 모은 돈
    사진·블로그: 이번 주 사진 일정 · 체험단/남은 일
    생리: 생리 캘린더
-   영수증: 상품별 최저가 비교 · 영수증별 내역 */
+   영수증: 상품별 최저가 비교 · 영수증별 내역
+   캠핑: 캠핑장 냉장고 · 챙겨갈 리스트 · 3일 메뉴 */
 function pageHTML(d) {
   var wk = d.weekTasks || {};
   var pToday = bannerHTML(d) +
@@ -3195,12 +3664,14 @@ function pageHTML(d) {
     '</section>';
   var pPeriod = '<div class="sections">' + periodHTML() + '</div>';
   var pReceipt = '<div class="sections">' + receiptsHTML() + '</div>';
+  var pCamp = campHTML();
   return tabsHTML() +
     paneHTML("today", pToday) +
     paneHTML("money", pMoney) +
     paneHTML("media", pMedia) +
     paneHTML("period", pPeriod) +
     paneHTML("receipt", pReceipt) +
+    paneHTML("camp", pCamp) +
     '<div class="foot"><span>' + esc(sane(d.foot, "·")) + '</span>' +
       '<button class="lockbtn" type="button" id="lockBtn">잠그기</button></div>' +
     photoViewHTML();
@@ -3464,6 +3935,7 @@ function bindPage(d) {
   renderItems();
   periodInit();
   rcptInit();
+  campInit();
   bindTabs();
 }
 
