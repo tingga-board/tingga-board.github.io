@@ -13,6 +13,37 @@
   "coupons": [
     { "value": "34", "unit": "장", "name": "컬리 보유 쿠폰", "meta": "만료 임박 없음 · 12/23까지", "dday": "D-7" }
   ],
+  "receipts": [
+    {
+      "id": "rcpt_20261215_daiso",
+      "date": "2026-12-15",
+      "store": "다이소 이마트화성봉담점",
+      "total": 24000,
+      "items": [
+        { "name": "4종 스펀지 케이스세트 (8개)", "unitPrice": 3000, "qty": 1, "amount": 3000 },
+        { "name": "소미썰 글루타치온 미백 사", "unitPrice": 5000, "qty": 1, "amount": 5000 },
+        { "name": "카라비너 B자형 3개입", "unitPrice": 1000, "qty": 1, "amount": 1000 },
+        { "name": "길이조절유리창닦이", "unitPrice": 2000, "qty": 2, "amount": 4000 },
+        { "name": "걸이형스텐건지개 (약10cm)", "unitPrice": 1000, "qty": 1, "amount": 1000 },
+        { "name": "에탄올 고체연료 6개입", "unitPrice": 3000, "qty": 1, "amount": 3000 },
+        { "name": "직사각펌프용기 (100ml)", "unitPrice": 1000, "qty": 1, "amount": 1000 },
+        { "name": "에탄올 고체연료 8개입", "unitPrice": 3000, "qty": 1, "amount": 3000 },
+        { "name": "리노이아 드라이샴푸 피오니", "unitPrice": 3000, "qty": 1, "amount": 3000 }
+      ]
+    },
+    {
+      "id": "rcpt_20261216_easybuy",
+      "date": "2026-12-16",
+      "store": "이지바이 봉담점",
+      "total": 27020,
+      "items": [
+        { "name": "맛있는 딸기(다라) 1다라", "unitPrice": 6800, "qty": 1, "amount": 6800 },
+        { "name": "마트킹초이스/마트김 4g*16", "unitPrice": 4580, "qty": 1, "amount": 4580 },
+        { "name": "깐양파 2입", "unitPrice": 2250, "qty": 1, "amount": 2250 },
+        { "name": "수입앞다리살/제육볶음용", "unitPrice": 13390, "qty": 1, "amount": 13390 }
+      ]
+    }
+  ],
   "apply": {
     "count": "22",
     "label": "진행 중 체험단",
