@@ -232,6 +232,43 @@
   .bill.paid .bmeta { color: #7B9470; }
   .bill.paid .bamt { color: #97A98C; text-decoration: line-through; text-decoration-color: #CBD8C2; }
   .bill-foot { margin-top: 12px; padding-top: 12px; border-top: 1px solid #F6EEDF; font-size: 11px; color: #B3A48E; line-height: 1.55; letter-spacing: -.1px; }
+  .splitbar[hidden] { display: none; }
+
+  /* 결제 예정 카드값 · 모은 돈 항목 고치기 */
+  .fbcheck.bcol { border-color: var(--bc, #E4D5BA); border-width: 2px; }
+  .bmeta {
+    display: block; width: 100%; text-align: left; font: inherit;
+    font-size: 11.5px; font-weight: 700; color: #A4937A; line-height: 1.45;
+    background: transparent; border: 0; border-bottom: 1px dashed transparent;
+    padding: 1px 0 0; margin-top: 2px; cursor: text;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bmetaline { display: flex; align-items: center; gap: 4px; min-width: 0; margin-top: 2px; }
+  .bmetaline .bmeta { flex: 0 1 auto; width: auto; min-width: 0; margin-top: 0; }
+  .bmetaline .rc-local-tag { flex: none; }
+  .bmeta:hover, .bmeta:focus-visible { border-bottom-color: #E4D3B7; }
+  .bmeta.empty { color: #CFC0A8; font-weight: 600; }
+  .fbrow.paid .bmeta { color: #7B9470; }
+  .bmetain {
+    font: inherit; font-size: 11.5px; font-weight: 700; color: #443322; width: 100%; min-width: 0;
+    background: #FFFDF8; border: 1px solid #DDBE8F; border-radius: 9px; padding: 4px 7px; margin-top: 2px;
+    box-shadow: 0 0 0 3px rgba(201,139,60,.13); -webkit-appearance: none;
+  }
+  .ptile { font: inherit; text-align: left; width: 100%; cursor: pointer; position: relative; color: inherit; }
+  .ptile:active { transform: translateY(1px); }
+  .ptile:focus-visible { outline: 2px solid #C98B3C; outline-offset: 2px; }
+  .ptile::after { content: "\270E"; position: absolute; top: 4px; right: 8px; font-size: 10px; color: #DCCDB6; }
+  .ptile .pcell { min-width: 0; display: block; }
+  .ptile .n { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 10px; }
+  .ptile .v { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .mfoot { margin-top: 10px; font-size: 10.5px; color: #B3A48E; line-height: 1.6; letter-spacing: -.1px; }
+  .ms-in {
+    width: 100%; font: inherit; font-size: 16px; font-weight: 700; color: #443322;
+    background: #FFFDF8; border: 1px solid #EFE2CC; border-radius: 12px;
+    padding: 11px 12px; -webkit-appearance: none;
+  }
+  .ms-in:focus { outline: none; border-color: #DDBE8F; box-shadow: 0 0 0 3px rgba(201,139,60,.13); }
+  .ms-msg { font-size: 11.5px; font-weight: 700; color: #B4553A; margin-top: 8px; }
 
   /* 사진 업로드 일정 */
   .sections > .card.wide { grid-column: 1 / -1; }
@@ -681,9 +718,26 @@
   .fbgroup + .fbgroup { border-top: 1px dashed #F3E8D6; }
   .fbghead { display: flex; align-items: center; gap: 8px; padding: 11px 0 2px; }
   .fbday {
-    font-size: 11px; font-weight: 800; color: #8E5F1C; font-variant-numeric: tabular-nums;
+    font-family: inherit; font-size: 11px; font-weight: 800; color: #8E5F1C; font-variant-numeric: tabular-nums;
     background: #FBF0DA; border: 1px solid #F2E0BD; border-radius: 8px; padding: 3px 8px; white-space: nowrap;
+    cursor: pointer; -webkit-appearance: none;
   }
+  .fbday:hover, .fbday:focus-visible { border-color: #E4C48C; color: #A9782F; }
+  .fbdayin {
+    font: inherit; font-size: 11px; font-weight: 800; text-align: center; width: 46px;
+    color: #8E5F1C; background: #FFFDF8; border: 1px solid #DDBE8F; border-radius: 8px;
+    padding: 3px 2px; box-shadow: 0 0 0 3px rgba(201,139,60,.13); -webkit-appearance: none;
+  }
+  .fbvar {
+    display: inline-block; margin-top: 3px; font: inherit; font-size: 9.5px; font-weight: 800;
+    color: #B45B2E; background: #FDECE3; border: 1px solid #F7D8C7; border-radius: 999px;
+    padding: 1px 6px; cursor: pointer; line-height: 1.4;
+  }
+  .fbchk {
+    display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700;
+    color: #8A6B3F; padding: 4px 1px 0; cursor: pointer;
+  }
+  .fbchk input { width: 16px; height: 16px; accent-color: #C98B3C; flex: none; }
   .fbgsum { margin-left: auto; font-size: 11px; font-weight: 700; color: #B3A48E; font-variant-numeric: tabular-nums; }
   .fbrow { display: grid; grid-template-columns: 26px 1fr auto 26px; align-items: center; gap: 9px; padding: 8px 0; }
   .fbrow + .fbrow { border-top: 1px solid #F8F1E4; }
@@ -1112,6 +1166,8 @@
     .fbamt { font-size: 13px; padding: 5px 8px; }
     .fbamtin { width: 92px; font-size: 13px; }
     .fbprow { gap: 6px; }
+    .bmeta, .bmetain { font-size: 10.5px; }
+    .fbvar { font-size: 9px; }
   }
 </style>
 </head>
@@ -1244,6 +1300,8 @@ function refreshPatch() {
   if (!BASE || !DATA || $("page").hidden) return;
   var sh = $("pSheet");
   if (sh && !sh.hidden) return; /* 날짜를 적는 중이면 새로 그리지 않는다 */
+  var msh = $("msSheet");
+  if (msh && !msh.hidden) return; /* 모은 돈 항목을 고치는 중에도 그대로 둔다 */
   if (Date.now() - patchAt < 600000) return;
   var ae = document.activeElement; /* 적던 글이 있으면 건드리지 않는다 */
   if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.value) return;
@@ -1386,11 +1444,11 @@ function paintChip(id, c) {
   el.innerHTML = '<span class="cd" style="background:' + c.dot + '"></span>' + c.text;
 }
 function personalHeadline(d) {
-  var b = d.bills || {};
   var open = openItems();
   var bits = [];
   if (open) bits.push("할 일 <b>" + open + "건</b>");
-  if (b.total) bits.push("카드값 <b>" + esc(b.total) + "원</b>");
+  var bt = blTotalNum(d);
+  if (bt) bits.push("카드값 <b>" + fbNum(bt) + "원</b>");
   return bits.length ? bits.join(", ") + "이에요." : "오늘 챙길 것만 모았어요.";
 }
 function personalLede(d) {
@@ -1416,9 +1474,9 @@ function bannerHTML(d) {
     '<span class="chip' + mc.cls + '" id="chipMed"><span class="cd" style="background:' + mc.dot + '"></span>' + mc.text + '</span>',
     '<span class="chip' + tc.cls + '" id="chipTodo"><span class="cd" style="background:' + tc.dot + '"></span>' + tc.text + '</span>'
   ];
-  if (b.total) {
+  if (blTotalNum(d)) {
     chips.push('<span class="chip"><span class="cd" style="background:#B9792C"></span>카드값 <b>' +
-      esc(b.total) + '원</b>' + (b.dueShort ? ' · ' + esc(b.dueShort) : '') + '</span>');
+      fbNum(blTotalNum(d)) + '원</b>' + (b.dueShort ? ' · ' + esc(b.dueShort) : '') + '</span>');
   }
   if (todayN) {
     chips.push('<span class="chip warn"><span class="cd" style="background:#D8693F"></span>오늘 마감 쿠폰 <b>' +
@@ -1474,45 +1532,701 @@ function tasksHTML(title, tag, tagClass, tasks) {
 
 function moneyHTML(d) {
   var m = d.money || {};
-  var items = (m.items || []).map(function (p) {
-    return '<div class="pitem"><span class="pdot" style="background:' + esc(p.color) + '"></span>' +
-      '<div><div class="n">' + esc(p.name) + '</div><div class="v">' + esc(p.value) + '</div></div></div>';
-  }).join("");
-  return '<div class="card"><div class="card-head"><h3>모은 돈</h3>' +
-    '<span class="tag">' + esc(m.tag) + '</span></div>' +
-    '<div class="moneytop"><span class="big">' + esc(m.total) + '</span><span class="unit">원</span>' +
-    '<span class="note">' + esc(m.note) + '</span></div>' +
-    '<div class="pgrid">' + items + '</div></div>';
+  return '<div class="card money" id="moneyCard">' +
+    '<div class="card-head"><h3>모은 돈</h3>' +
+      '<span class="tag" id="moneyTag">' + esc(m.tag) + '</span></div>' +
+    '<div class="moneytop"><span class="big" id="moneyTotal">' + esc(m.total) + '</span><span class="unit">원</span>' +
+      '<span class="note" id="moneyNote">' + esc(m.note) + '</span></div>' +
+    '<div class="pgrid" id="moneyGrid"></div>' +
+    '<div class="fbundo" id="moneyUndo"><span id="moneyUndoTxt"></span>' +
+      '<button type="button" id="moneyUndoBtn">되돌리기</button></div>' +
+    '<div class="fbacts">' +
+      '<button class="fbbtn" type="button" id="moneyAddBtn">＋ 항목 추가</button>' +
+      '<button class="fbbtn" type="button" id="moneyResetBtn" hidden>기본값으로</button>' +
+    '</div>' +
+    '<div class="mfoot">타일을 누르면 이름·금액을 고치거나 지울 수 있어요. 고친 내용은 이 기기에만 저장돼요.</div>' +
+    msSheetHTML() +
+  '</div>';
 }
 
 function billsHTML(d) {
   var b = d.bills || {};
-  var items = b.items || [];
-  var sum = 0;
-  items.forEach(function (c) { sum += parseInt(String(c.value).replace(/[^0-9]/g, ""), 10) || 0; });
-  var bar = items.map(function (c) {
-    var v = parseInt(String(c.value).replace(/[^0-9]/g, ""), 10) || 0;
-    var pc = sum ? (v / sum * 100) : 0;
-    return '<i style="width:' + pc.toFixed(2) + '%;background:' + esc(c.color) + '"></i>';
-  }).join("");
-  var rows = items.map(function (c) {
-    return '<div class="bill" data-bill="' + esc(c.id) + '" role="button" tabindex="0" aria-label="' +
-      esc(c.name) + ' ' + esc(c.value) + '원 출금 완료 표시">' +
-      '<span class="bdot" style="background:' + esc(c.color) + '"></span>' +
-      '<div><div class="bname">' + esc(c.name) + '</div><div class="bmeta">' + esc(c.meta) + '</div></div>' +
-      '<div class="bamt">' + esc(c.value) + '<small>원</small></div>' +
-      '<button class="sw sm" type="button" role="switch" aria-checked="false" aria-label="' +
-        esc(c.name) + ' 출금 완료 체크"></button>' +
-    '</div>';
-  }).join("");
-  return '<div class="card"><div class="card-head"><h3>' + esc(b.title) + '</h3>' +
-    '<span class="tag hot" id="billTag">' + esc(b.tag) + '</span></div>' +
-    '<div class="billtop"><span class="big">' + esc(b.total) + '</span><span class="unit">원</span>' +
+  return '<div class="card bills" id="billsCard">' +
+    '<div class="card-head"><h3>' + esc(b.title || "결제 예정 카드값") + '</h3>' +
+      '<span class="tag hot" id="billTag">' + esc(b.tag) + '</span></div>' +
+    '<div class="billtop"><span class="big" id="billTotal">' + esc(b.total) + '</span><span class="unit">원</span>' +
       '<span class="due"><span class="duechip">' + esc(b.dueShort) + '</span>' +
       '<span class="dtx">' + esc(b.dueText) + '</span></span></div>' +
-    '<div class="splitbar">' + bar + '</div>' +
-    rows +
-    '<div class="bill-foot" id="billFoot">' + esc(b.note) + '</div></div>';
+    '<div class="splitbar" id="billBar"></div>' +
+    '<div id="billList"></div>' +
+    '<div class="fbundo" id="billUndo"><span id="billUndoTxt"></span>' +
+      '<button type="button" id="billUndoBtn">되돌리기</button></div>' +
+    '<div class="fbacts">' +
+      '<button class="fbbtn" type="button" id="billAddBtn" aria-expanded="false" aria-controls="billAdd">＋ 항목 추가</button>' +
+      '<button class="fbbtn" type="button" id="billResetBtn" hidden>기본값으로</button>' +
+    '</div>' +
+    '<div class="fbpanel" id="billAdd" hidden>' +
+      '<div class="fbprow">' +
+        '<label class="fbpi"><input id="billName" maxlength="20" placeholder="예) 현대카드" aria-label="카드 이름"></label>' +
+        '<label class="fbpi"><input id="billAmount" inputmode="numeric" maxlength="12" placeholder="금액" aria-label="금액"></label>' +
+      '</div>' +
+      '<div class="fbprow">' +
+        '<label class="fbpi"><input id="billMemo" maxlength="30" placeholder="메모 (선택) 예) 12/28 출금" aria-label="메모"></label>' +
+        '<button class="fbbtn solid" type="button" id="billAddSave">추가</button>' +
+      '</div>' +
+      '<div class="fbmsg" id="billAddMsg" role="status" aria-live="polite"></div>' +
+    '</div>' +
+    '<div class="bill-foot" id="billFoot">' + esc(b.note) + '</div>' +
+  '</div>';
+}
+
+/* ══════════════════════════════════════════════
+   돈·지출 — 결제 예정 카드값 · 모은 돈 항목 고치기
+   기본 항목은 var ENC를 풀어 나온 값 그대로 두고,
+   이 기기에서 고치거나 더한 항목만 localStorage
+   (todayboard_bills_v1 · todayboard_savings_v1)에 저장한다.
+   공개 저장소에는 금액도 이름도 남기지 않는다.
+   ══════════════════════════════════════════════ */
+var BILLS_KEY = "todayboard_bills_v1";
+var MONEY_KEY = "todayboard_savings_v1";
+var OB_COLORS = ["#4A3620", "#E0AB55", "#7E9C72", "#B9792C", "#6E5FA8", "#C9666F"];
+var BL = null, MS = null, MS_EDIT = null;
+var BL_UNDO = null, BL_UNDO_T = null, MS_UNDO = null, MS_UNDO_T = null;
+
+function obId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+function obNum(v) {
+  if (typeof v === "number" && isFinite(v)) return Math.abs(Math.round(v));
+  var n = parseInt(String(v == null ? "" : v).replace(/[^0-9]/g, ""), 10);
+  return isFinite(n) ? n : 0;
+}
+function obHasNum(v) { return /\d/.test(String(v == null ? "" : v)); }
+function obTxt(v, max) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max || 40); }
+function obColor(v, i) { return /^#[0-9a-fA-F]{3,8}$/.test(String(v || "")) ? v : OB_COLORS[(i || 0) % OB_COLORS.length]; }
+/* 숫자만 있으면 자릿수 쉼표를 넣고, '147,402원' 같은 원래 표기는 그대로 둔다. */
+function obValText(v) {
+  var s = String(v == null ? "" : v).trim();
+  if (!s) return "";
+  if (/^\d+$/.test(s)) return fbNum(parseInt(s, 10));
+  return s;
+}
+function obRead(key) {
+  var raw = null;
+  try { raw = localStorage.getItem(key); } catch (e) { return null; }
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
+function obWrite(key, obj) {
+  try { localStorage.setItem(key, JSON.stringify(obj)); return true; } catch (e) { return false; }
+}
+
+/* ── 결제 예정 카드값 ─────────────────────────────
+   base: var ENC의 bills.items (id 있음)
+   이 기기 저장: 같은 id의 이름·금액·메모 고친 값, 지운 id, 직접 더한 항목 */
+function blClean(raw) {
+  var out = { v: 1, due: "", edit: {}, add: [], del: {} };
+  if (!raw || typeof raw !== "object") return out;
+  if (typeof raw.due === "string") out.due = raw.due.slice(0, 10);
+  if (raw.edit && typeof raw.edit === "object") {
+    Object.keys(raw.edit).forEach(function (id) {
+      var e = raw.edit[id], keep = {};
+      if (!e || typeof e !== "object") return;
+      if (typeof e.name === "string" && obTxt(e.name, 20)) keep.name = obTxt(e.name, 20);
+      if (e.value !== undefined && e.value !== null) keep.value = obHasNum(e.value) ? String(obNum(e.value)) : "";
+      if (typeof e.meta === "string") keep.meta = obTxt(e.meta, 30);
+      if (Object.keys(keep).length) out.edit[String(id).slice(0, 24)] = keep;
+    });
+  }
+  if (raw.del && typeof raw.del === "object") {
+    Object.keys(raw.del).forEach(function (id) {
+      if (raw.del[id]) out.del[String(id).slice(0, 24)] = true;
+    });
+  }
+  (Array.isArray(raw.add) ? raw.add : []).forEach(function (a) {
+    if (!a || typeof a !== "object") return;
+    var name = obTxt(a.name, 20);
+    if (!name) return;
+    out.add.push({
+      id: obTxt(a.id, 24) || obId("l"),
+      name: name,
+      value: obHasNum(a.value) ? String(obNum(a.value)) : "",
+      meta: obTxt(a.meta, 30),
+      color: obColor(a.color, out.add.length)
+    });
+  });
+  return out;
+}
+function blDueNow() {
+  return (DATA && DATA.bills && DATA.bills.due) ? String(DATA.bills.due).slice(0, 10) : "";
+}
+function blGet() {
+  if (BL) return BL;
+  BL = blClean(obRead(BILLS_KEY));
+  var due = blDueNow();
+  /* 명세서가 새로 들어오면 금액은 명세서 기준으로 돌아간다(직접 더한 항목은 남긴다). */
+  if (due && BL.due && BL.due !== due && (Object.keys(BL.edit).length || Object.keys(BL.del).length)) {
+    BL.edit = {}; BL.del = {}; BL.due = due;
+    obWrite(BILLS_KEY, BL);
+  }
+  return BL;
+}
+function blSave() {
+  if (!BL) BL = blClean(null);
+  var due = blDueNow();
+  if (due) BL.due = due;
+  BL = blClean(BL);
+  obWrite(BILLS_KEY, BL);
+  return BL;
+}
+function blBase(d) { return (d && d.bills && Array.isArray(d.bills.items)) ? d.bills.items : []; }
+function blBaseId(c, i) { return obTxt(c && c.id, 24) || ("b" + i); }
+function blMerged(d) {
+  var st = blGet(), items = [], seen = {};
+  blBase(d).forEach(function (c, i) {
+    var id = blBaseId(c, i);
+    if (seen[id]) return;
+    seen[id] = true;
+    if (st.del[id]) return;
+    var it = {
+      id: id, name: obTxt(c.name, 20) || "이름 없음",
+      value: obHasNum(c.value) ? obValText(c.value) : "",
+      meta: obTxt(c.meta, 30),
+      color: obColor(c.color, i), local: false, edited: false
+    };
+    var e = st.edit[id];
+    if (e) {
+      if (e.name) { it.name = e.name; it.edited = true; }
+      if (e.value !== undefined) { it.value = e.value === "" ? "" : fbNum(obNum(e.value)); it.edited = true; }
+      if (e.meta != null) { it.meta = e.meta; it.edited = true; }
+    }
+    items.push(it);
+  });
+  st.add.forEach(function (a) {
+    if (seen[a.id]) return;
+    seen[a.id] = true;
+    items.push({
+      id: a.id, name: a.name,
+      value: obHasNum(a.value) ? fbNum(obNum(a.value)) : "",
+      meta: a.meta, color: a.color, local: true, edited: false
+    });
+  });
+  return items;
+}
+/* 합계 = 명세서 총액 + 이 기기에서 고친 금액 차이 + 더한 항목 − 지운 항목 */
+function blTotalNum(d) {
+  var st = blGet(), b = (d && d.bills) || {};
+  if (!obHasNum(b.total)) {
+    var s = 0;
+    blMerged(d).forEach(function (it) { s += obNum(it.value); });
+    return s;
+  }
+  var n = obNum(b.total);
+  blBase(d).forEach(function (c, i) {
+    var id = blBaseId(c, i);
+    if (st.del[id]) { n -= obNum(c.value); return; }
+    var e = st.edit[id];
+    if (e && e.value !== undefined) n += obNum(e.value) - obNum(c.value);
+  });
+  st.add.forEach(function (a) { n += obNum(a.value); });
+  return n > 0 ? n : 0;
+}
+function blItem(id) {
+  var m = blMerged(DATA);
+  for (var i = 0; i < m.length; i++) if (m[i].id === id) return m[i];
+  return null;
+}
+function blRowHTML(it, paid) {
+  var amt = it.value === ""
+    ? '<button class="fbamt unset" type="button" data-edit="value" aria-label="' + esc(it.name) + ' 금액 입력">금액 입력</button>'
+    : '<button class="fbamt" type="button" data-edit="value" aria-label="' + esc(it.name) + ' ' + esc(it.value) + '원, 금액 고치기">' +
+      esc(it.value) + '<small>원</small></button>';
+  var badge = it.local ? '<span class="rc-local-tag">이 기기</span>' : (it.edited ? '<span class="rc-local-tag">고침</span>' : '');
+  var meta = (it.meta
+    ? '<button class="bmeta" type="button" data-edit="meta" aria-label="메모 고치기">' + esc(it.meta) + '</button>'
+    : '<button class="bmeta empty" type="button" data-edit="meta" aria-label="메모 넣기">메모 추가</button>');
+  meta = '<div class="bmetaline">' + meta + badge + '</div>';
+  return '<div class="fbrow brow' + (paid ? ' paid' : '') + '" data-id="' + esc(it.id) + '">' +
+    '<button class="fbcheck' + (paid ? ' on' : '') + ' bcol" type="button" role="checkbox" aria-checked="' +
+      (paid ? 'true' : 'false') + '" style="--bc:' + esc(it.color) + '" aria-label="' + esc(it.name) + ' 출금 완료">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l4.9 4.9 9.9-10.4"/></svg></button>' +
+    '<div class="fbmain">' +
+      '<button class="fbname" type="button" data-edit="name" aria-label="' + esc(it.name) + ', 이름 고치기">' + esc(it.name) + '</button>' +
+      meta +
+    '</div>' + amt +
+    '<button class="fbdel" type="button" aria-label="' + esc(it.name) + ' 삭제">&times;</button>' +
+  '</div>';
+}
+function blRender() {
+  var list = $("billList");
+  if (!list || !DATA) return;
+  var st = blGet(), items = blMerged(DATA), box = billsStore();
+  var sum = 0, bar = "", rows = "", paidN = 0;
+  items.forEach(function (it) { sum += obNum(it.value); });
+  items.forEach(function (it) {
+    var v = obNum(it.value), pc = sum ? (v / sum * 100) : 0;
+    if (sum) bar += '<i style="width:' + pc.toFixed(2) + '%;background:' + esc(it.color) + '"></i>';
+    if (box[it.id]) paidN++;
+    rows += blRowHTML(it, !!box[it.id]);
+  });
+  if (!rows) rows = '<div class="fbempty">아직 카드가 없어요.<br><b>＋ 항목 추가</b>로 카드를 넣어 보세요.</div>';
+  list.innerHTML = rows;
+  var barEl = $("billBar");
+  if (barEl) { barEl.innerHTML = bar; barEl.hidden = !sum; }
+  var tot = $("billTotal");
+  if (tot) tot.textContent = fbNum(blTotalNum(DATA));
+  var tag = $("billTag");
+  if (tag) {
+    var all = items.length > 0 && paidN === items.length;
+    var baseTag = (DATA.bills && DATA.bills.tag) || "출금 예정";
+    tag.textContent = all ? "출금 완료" : (baseTag + (paidN ? " · " + paidN + "/" + items.length : ""));
+    tag.className = "tag" + (all ? " done" : " hot");
+  }
+  var foot = $("billFoot");
+  if (foot) {
+    foot.textContent = items.length && paidN === items.length
+      ? items.length + "건 모두 출금 완료로 표시했어요. 체크는 이 브라우저에 저장돼요."
+      : (paidN
+          ? paidN + "건 출금 완료 · " + (items.length - paidN) + "건 남음. 체크는 이 브라우저에 저장돼요."
+          : (DATA.bills.note || ""));
+  }
+  var rb = $("billResetBtn");
+  if (rb) rb.hidden = !(Object.keys(st.edit).length || st.add.length || Object.keys(st.del).length);
+}
+function blToggle(id) {
+  var box = billsStore();
+  if (box[id]) delete box[id]; else box[id] = true;
+  save(); blRender();
+}
+function blHideUndo() {
+  clearTimeout(BL_UNDO_T);
+  BL_UNDO = null;
+  var box = $("billUndo");
+  if (box) box.classList.remove("show");
+}
+function blUndoPush(msg) {
+  BL_UNDO = JSON.stringify(blGet());
+  var box = $("billUndo");
+  if (!box) return;
+  $("billUndoTxt").textContent = msg;
+  box.classList.add("show");
+  clearTimeout(BL_UNDO_T);
+  BL_UNDO_T = setTimeout(blHideUndo, 8000);
+}
+function blUndoApply() {
+  if (!BL_UNDO) return;
+  try { BL = blClean(JSON.parse(BL_UNDO)); } catch (e) { return; }
+  obWrite(BILLS_KEY, BL);
+  blHideUndo();
+  blRender();
+}
+function blDelete(id) {
+  var it = blItem(id);
+  if (!it) return;
+  blUndoPush("‘" + it.name + "’ 지웠어요");   /* 지우기 전 상태를 되돌릴 수 있게 */
+  var st = blGet();
+  var before = st.add.length;
+  st.add = st.add.filter(function (a) { return a.id !== id; });
+  if (st.add.length === before) st.del[id] = true;
+  blSave();
+  blRender();
+}
+function blCommit(it, field, raw) {
+  var st = blGet();
+  var name = obTxt(raw, 20), meta = obTxt(raw, 30);
+  var digits = String(raw == null ? "" : raw).replace(/[^0-9]/g, "");
+  if (field === "name" && !name) return;
+  var value = digits ? String(obNum(digits)) : "";
+  if (it.local) {
+    st.add.forEach(function (a) {
+      if (a.id !== it.id) return;
+      if (field === "name") a.name = name;
+      else if (field === "value") a.value = value;
+      else a.meta = meta;
+    });
+  } else {
+    var e = st.edit[it.id] || (st.edit[it.id] = {});
+    if (field === "name") e.name = name;
+    else if (field === "value") e.value = value;
+    else e.meta = meta;
+  }
+  blSave();
+}
+function blStartEdit(btn) {
+  if (!btn || !btn.parentNode) return;
+  var row = btn.closest ? btn.closest(".fbrow") : null;
+  if (!row) return;
+  var it = blItem(row.getAttribute("data-id"));
+  if (!it) return;
+  var field = btn.getAttribute("data-edit");
+  var inp = document.createElement("input");
+  inp.type = "text";
+  inp.className = field === "value" ? "fbamtin" : (field === "meta" ? "bmetain" : "fbnamein");
+  inp.maxLength = field === "value" ? 12 : (field === "meta" ? 30 : 20);
+  inp.value = field === "value" ? (it.value === "" ? "" : String(obNum(it.value))) : (field === "meta" ? it.meta : it.name);
+  if (field === "value") inp.setAttribute("inputmode", "numeric");
+  inp.setAttribute("aria-label", field === "value" ? it.name + " 금액" : (field === "meta" ? "메모" : "이름"));
+  var finish = function (keep) {
+    if (!inp.parentNode) return;
+    inp.onblur = null;
+    if (keep) blCommit(it, field, inp.value);
+    blRender();
+  };
+  inp.onkeydown = function (e) {
+    if (e.key === "Enter") { e.preventDefault(); finish(true); }
+    else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+  };
+  inp.onblur = function () { finish(true); };
+  btn.parentNode.replaceChild(inp, btn);
+  inp.focus();
+  try { inp.select(); } catch (e) {}
+}
+function blAddOne() {
+  var nEl = $("billName"), aEl = $("billAmount"), mEl = $("billMemo"), msg = $("billAddMsg");
+  if (!nEl || !aEl) return;
+  var name = obTxt(nEl.value, 20);
+  if (!name) {
+    if (msg) { msg.className = "fbmsg err"; msg.textContent = "이름을 적어 주세요."; }
+    try { nEl.focus(); } catch (e) {}
+    return;
+  }
+  var digits = String(aEl.value).replace(/[^0-9]/g, "");
+  var st = blGet();
+  st.add.push({
+    id: obId("l"), name: name,
+    value: digits ? String(obNum(digits)) : "",
+    meta: obTxt(mEl ? mEl.value : "", 30),
+    color: OB_COLORS[st.add.length % OB_COLORS.length]
+  });
+  blSave();
+  blRender();
+  nEl.value = ""; aEl.value = "";
+  if (mEl) mEl.value = "";
+  if (msg) {
+    msg.className = "fbmsg";
+    msg.textContent = name + " 추가했어요" + (digits ? "" : " · 금액은 나중에 넣어도 돼요");
+  }
+  try { nEl.focus(); } catch (e) {}
+}
+function blReset() {
+  var st = blGet();
+  if (!(Object.keys(st.edit).length || st.add.length || Object.keys(st.del).length)) return;
+  blUndoPush("이 기기에서 고친 내용을 지웠어요");
+  BL = blClean(null);
+  obWrite(BILLS_KEY, BL);
+  blSave();
+  blRender();
+}
+function billsInit() {
+  var card = $("billsCard");
+  if (!card) return;
+  blGet();
+  card.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    /* 고치는 중인 입력칸을 누르면 그대로 두고 커서만 옮긴다 */
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    var row = t.closest(".fbrow");
+    var id = row ? row.getAttribute("data-id") : null;
+    if (id && t.closest(".fbcheck")) { blToggle(id); return; }
+    if (id && t.closest(".fbdel")) { blDelete(id); return; }
+    var ed = t.closest("[data-edit]");
+    if (ed && row) { blStartEdit(ed); return; }
+    if (id) { blToggle(id); return; }   /* 글자·금액 말고 줄 빈 곳을 누르면 출금 체크 */
+  });
+  var addBtn = $("billAddBtn"), panel = $("billAdd");
+  if (addBtn && panel) {
+    addBtn.addEventListener("click", function () {
+      var open = panel.hidden;
+      panel.hidden = !open;
+      addBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var n = $("billName"); if (n) { try { n.focus(); } catch (err) {} } }
+    });
+  }
+  var saveBtn = $("billAddSave");
+  if (saveBtn) saveBtn.addEventListener("click", blAddOne);
+  ["billName", "billAmount", "billMemo"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); blAddOne(); }
+    });
+  });
+  var ub = $("billUndoBtn");
+  if (ub) ub.addEventListener("click", blUndoApply);
+  var rb = $("billResetBtn");
+  if (rb) rb.addEventListener("click", blReset);
+  blRender();
+}
+
+/* ── 모은 돈 ─────────────────────────────────────
+   base: var ENC의 money.items (이름 기준)
+   이 기기 저장: 이름·금액 고친 값, 지운 이름, 직접 더한 항목 */
+function msClean(raw) {
+  var out = { v: 1, del: {}, edit: {}, add: [] };
+  if (!raw || typeof raw !== "object") return out;
+  if (raw.del && typeof raw.del === "object") {
+    Object.keys(raw.del).forEach(function (k) {
+      var key = obTxt(k, 16);
+      if (key && raw.del[k]) out.del[key] = true;
+    });
+  }
+  if (raw.edit && typeof raw.edit === "object") {
+    Object.keys(raw.edit).forEach(function (k) {
+      var key = obTxt(k, 16), e = raw.edit[k], keep = {};
+      if (!key || !e || typeof e !== "object") return;
+      if (typeof e.name === "string" && obTxt(e.name, 16)) keep.name = obTxt(e.name, 16);
+      if (e.value != null && obHasNum(e.value)) keep.value = String(obNum(e.value));
+      if (Object.keys(keep).length) out.edit[key] = keep;
+    });
+  }
+  (Array.isArray(raw.add) ? raw.add : []).forEach(function (a) {
+    if (!a || typeof a !== "object") return;
+    var name = obTxt(a.name, 16);
+    if (!name) return;
+    out.add.push({
+      id: obTxt(a.id, 24) || obId("m"),
+      name: name,
+      value: obHasNum(a.value) ? String(obNum(a.value)) : "0",
+      color: obColor(a.color, out.add.length + 2)
+    });
+  });
+  return out;
+}
+function msGet() {
+  if (!MS) MS = msClean(obRead(MONEY_KEY));
+  return MS;
+}
+function msSave() {
+  if (!MS) MS = msClean(null);
+  MS = msClean(MS);
+  obWrite(MONEY_KEY, MS);
+  return MS;
+}
+function msBase(d) { return (d && d.money && Array.isArray(d.money.items)) ? d.money.items : []; }
+function msMerged(d) {
+  var st = msGet(), items = [];
+  msBase(d).forEach(function (p, i) {
+    var name = obTxt(p && p.name, 16);
+    if (!name || st.del[name]) return;
+    var it = {
+      id: "b|" + name, name: name,
+      value: obHasNum(p.value) ? obValText(p.value) : "",
+      color: obColor(p.color, i), local: false, edited: false, lid: ""
+    };
+    var e = st.edit[name];
+    if (e) {
+      if (e.name) { it.name = e.name; it.edited = true; }
+      if (e.value != null) { it.value = fbNum(obNum(e.value)) + "원"; it.edited = true; }
+    }
+    items.push(it);
+  });
+  st.add.forEach(function (a) {
+    items.push({
+      id: "l|" + a.id, name: a.name, value: fbNum(obNum(a.value)) + "원",
+      color: a.color, local: true, edited: false, lid: a.id
+    });
+  });
+  return items;
+}
+function msTotalNum(d) {
+  var st = msGet(), m = (d && d.money) || {};
+  if (!obHasNum(m.total)) {
+    var s = 0;
+    msMerged(d).forEach(function (it) { s += obNum(it.value); });
+    return s;
+  }
+  var n = obNum(m.total);
+  msBase(d).forEach(function (p) {
+    var name = obTxt(p && p.name, 16);
+    if (!name) return;
+    if (st.del[name]) { n -= obNum(p.value); return; }
+    var e = st.edit[name];
+    if (e && e.value != null) n += obNum(e.value) - obNum(p.value);
+  });
+  st.add.forEach(function (a) { n += obNum(a.value); });
+  return n > 0 ? n : 0;
+}
+function msRender() {
+  var grid = $("moneyGrid");
+  if (!grid || !DATA) return;
+  var st = msGet(), items = msMerged(DATA), m = DATA.money || {};
+  grid.innerHTML = items.length
+    ? items.map(function (it) {
+        return '<button class="pitem ptile" type="button" data-mid="' + esc(it.id) + '" aria-label="' +
+          esc(it.name) + ' ' + esc(it.value) + ', 고치기">' +
+          '<span class="pdot" style="background:' + esc(it.color) + '"></span>' +
+          '<span class="pcell"><span class="n">' + esc(it.name) +
+            (it.local ? '<span class="rc-local-tag">이 기기</span>' : '') + '</span>' +
+            '<span class="v">' + esc(it.value || "금액 없음") + '</span></span></button>';
+      }).join("")
+    : '<div class="fbempty">아직 모은 돈 항목이 없어요.<br><b>＋ 항목 추가</b>로 넣어 보세요.</div>';
+  var tot = $("moneyTotal");
+  if (tot) tot.textContent = fbNum(msTotalNum(DATA));
+  var tag = $("moneyTag");
+  if (tag) {
+    var base = String(m.tag || "합계");
+    tag.textContent = /^\d+곳/.test(base) ? base.replace(/^\d+/, String(items.length)) : base;
+  }
+  var rb = $("moneyResetBtn");
+  if (rb) rb.hidden = !(Object.keys(st.edit).length || Object.keys(st.del).length || st.add.length);
+}
+function msHideUndo() {
+  clearTimeout(MS_UNDO_T);
+  MS_UNDO = null;
+  var box = $("moneyUndo");
+  if (box) box.classList.remove("show");
+}
+function msUndoPush(msg) {
+  MS_UNDO = JSON.stringify(msGet());
+  var box = $("moneyUndo");
+  if (!box) return;
+  $("moneyUndoTxt").textContent = msg;
+  box.classList.add("show");
+  clearTimeout(MS_UNDO_T);
+  MS_UNDO_T = setTimeout(msHideUndo, 8000);
+}
+function msUndoApply() {
+  if (!MS_UNDO) return;
+  try { MS = msClean(JSON.parse(MS_UNDO)); } catch (e) { return; }
+  obWrite(MONEY_KEY, MS);
+  msHideUndo();
+  msRender();
+}
+function msSheetHTML() {
+  return '<div class="psheet" id="msSheet" hidden>' +
+    '<div class="ps-back" data-ms-close="1"></div>' +
+    '<div class="ps-box" role="dialog" aria-modal="true" aria-labelledby="msTitle">' +
+      '<div class="ps-head"><div><div class="ps-title" id="msTitle">모은 돈 항목</div>' +
+        '<div class="ps-sub" id="msSub"></div></div>' +
+        '<button class="ps-x" type="button" id="msClose" aria-label="닫기">&times;</button></div>' +
+      '<div class="ps-label">이름</div>' +
+      '<input class="ms-in" id="msName" maxlength="16" placeholder="예) 청약저축" aria-label="이름">' +
+      '<div class="ps-label">금액</div>' +
+      '<input class="ms-in" id="msAmount" inputmode="numeric" maxlength="12" placeholder="예) 500000" aria-label="금액">' +
+      '<div class="ms-msg" id="msMsg" role="status" aria-live="polite"></div>' +
+      '<div class="ps-actions">' +
+        '<button class="pact ghost danger" type="button" id="msDel" hidden>삭제</button>' +
+        '<button class="pact" type="button" id="msSave">저장</button>' +
+      '</div>' +
+    '</div></div>';
+}
+function msFind(id) {
+  var items = msMerged(DATA);
+  for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+  return null;
+}
+function msOpen(id) {
+  var sheet = $("msSheet");
+  if (!sheet) return;
+  MS_EDIT = id || null;
+  var it = id ? msFind(id) : null;
+  if (id && !it) return;
+  $("msTitle").textContent = it ? "모은 돈 · 고치기" : "모은 돈 · 항목 추가";
+  $("msSub").textContent = it
+    ? (it.local ? "이 기기에서 더한 항목" : "이 기기에서 고치는 항목")
+    : "이 기기에만 저장돼요";
+  $("msName").value = it ? it.name : "";
+  $("msAmount").value = it ? String(obNum(it.value)) : "";
+  $("msDel").hidden = !it;
+  var msg = $("msMsg");
+  msg.textContent = "";
+  msg.className = "ms-msg";
+  sheet.hidden = false;
+  document.body.style.overflow = "hidden";
+  try { $("msName").focus({ preventScroll: true }); } catch (e) {}
+}
+function msClose() {
+  var sheet = $("msSheet");
+  if (!sheet || sheet.hidden) return;
+  sheet.hidden = true;
+  document.body.style.overflow = "";
+  MS_EDIT = null;
+}
+function msSaveIt() {
+  var nameEl = $("msName"), amtEl = $("msAmount"), msg = $("msMsg");
+  if (!nameEl || !amtEl) return;
+  var name = obTxt(nameEl.value, 16);
+  if (!name) {
+    if (msg) { msg.className = "ms-msg err"; msg.textContent = "이름을 적어 주세요."; }
+    try { nameEl.focus(); } catch (e) {}
+    return;
+  }
+  var digits = String(amtEl.value).replace(/[^0-9]/g, "");
+  var value = digits ? String(obNum(digits)) : "0";
+  var st = msGet();
+  if (MS_EDIT) {
+    var it = msFind(MS_EDIT);
+    if (!it) { msClose(); return; }
+    if (it.lid) {
+      st.add.forEach(function (a) { if (a.id === it.lid) { a.name = name; a.value = value; } });
+    } else {
+      var key = MS_EDIT.slice(2);
+      var e = st.edit[key] || (st.edit[key] = {});
+      e.name = name; e.value = value;
+    }
+  } else {
+    st.add.push({ id: obId("m"), name: name, value: value, color: OB_COLORS[(st.add.length + 2) % OB_COLORS.length] });
+  }
+  msSave();
+  msClose();
+  msRender();
+}
+function msDeleteIt() {
+  if (!MS_EDIT) return;
+  var it = msFind(MS_EDIT);
+  if (!it) { msClose(); return; }
+  var st = msGet();
+  msUndoPush("‘" + it.name + "’ 지웠어요");
+  if (it.lid) {
+    st.add = st.add.filter(function (a) { return a.id !== it.lid; });
+  } else {
+    st.del[MS_EDIT.slice(2)] = true;
+  }
+  msSave();
+  msClose();
+  msRender();
+}
+function msReset() {
+  var st = msGet();
+  if (!(Object.keys(st.edit).length || Object.keys(st.del).length || st.add.length)) return;
+  msUndoPush("이 기기에서 고친 내용을 지웠어요");
+  MS = msClean(null);
+  obWrite(MONEY_KEY, MS);
+  msSave();
+  msRender();
+}
+function moneyInit() {
+  var card = $("moneyCard");
+  if (!card) return;
+  msGet();
+  card.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var tile = t.closest(".ptile");
+    if (tile) { msOpen(tile.getAttribute("data-mid")); return; }
+  });
+  var addBtn = $("moneyAddBtn");
+  if (addBtn) addBtn.addEventListener("click", function () { msOpen(null); });
+  var rb = $("moneyResetBtn");
+  if (rb) rb.addEventListener("click", msReset);
+  var ub = $("moneyUndoBtn");
+  if (ub) ub.addEventListener("click", msUndoApply);
+  var sheet = $("msSheet");
+  if (sheet) sheet.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t === sheet || (t && t.getAttribute && t.getAttribute("data-ms-close"))) msClose();
+  });
+  var cl = $("msClose");
+  if (cl) cl.addEventListener("click", msClose);
+  var del = $("msDel");
+  if (del) del.addEventListener("click", msDeleteIt);
+  var sv = $("msSave");
+  if (sv) sv.addEventListener("click", msSaveIt);
+  ["msName", "msAmount"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); msSaveIt(); }
+    });
+  });
+  msRender();
 }
 
 /* ══════════════════════════════════════════════
@@ -1549,7 +2263,7 @@ function fbClean(raw) {
     if (typeof it.amount === "number" && isFinite(it.amount) && it.amount >= 0) amt = Math.round(it.amount);
     else if (typeof it.amount === "string" && /\d/.test(it.amount)) amt = parseInt(it.amount.replace(/[^0-9]/g, ""), 10);
     if (!(amt >= 0)) amt = null;
-    out.items.push({ id: id, day: day, name: name, amount: amt });
+    out.items.push({ id: id, day: day, name: name, amount: amt, vary: it.vary === true || (it.vary === undefined && amt == null) });
   });
   var mk = fbMonthKey().split("-"), y = +mk[0], m = +mk[1], keepMonths = {};
   for (var k = 0; k < 3; k++) {
@@ -1609,7 +2323,9 @@ function fbRowHTML(it, done) {
     '<button class="fbcheck' + (done ? ' on' : '') + '" type="button" role="checkbox" aria-checked="' + (done ? 'true' : 'false') +
       '" aria-label="' + esc(it.name) + ' 이번 달 출금 완료">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l4.9 4.9 9.9-10.4"/></svg></button>' +
-    '<div class="fbmain"><button class="fbname" type="button" data-edit="name" aria-label="' + esc(it.name) + ', 이름 고치기">' + esc(it.name) + '</button></div>' +
+    '<div class="fbmain"><button class="fbname" type="button" data-edit="name" aria-label="' + esc(it.name) + ', 이름 고치기">' + esc(it.name) + '</button>' +
+      (it.vary ? '<button class="fbvar" type="button" data-vary="1" aria-pressed="true" aria-label="' + esc(it.name) + ' 금액이 매달 달라지는 항목, 변동 표시 끄기">변동</button>' : '') +
+    '</div>' +
     amt +
     '<button class="fbdel" type="button" aria-label="' + esc(it.name) + ' 삭제">&times;</button>' +
   '</div>';
@@ -1631,7 +2347,7 @@ function fbRowsHTML(st) {
     var meta = g.rows.length > 1 ? (g.sum ? fbNum(g.sum) + '원' : '') : '';
     if (g.rows.length > 1 && g.unset) meta += (meta ? ' · ' : '') + '미정 ' + g.unset + '건';
     return '<div class="fbgroup">' +
-      '<div class="fbghead"><span class="fbday">' + g.day + '일</span><span class="fbgsum">' + meta + '</span></div>' +
+      '<div class="fbghead"><button class="fbday" type="button" data-dayedit="1" aria-label="' + g.day + '일, 결제일 고치기">' + g.day + '일</button><span class="fbgsum">' + meta + '</span></div>' +
       g.rows.map(function (it) { return fbRowHTML(it, !!st.box[it.id]); }).join('') +
     '</div>';
   }).join('');
@@ -1687,6 +2403,7 @@ function fbStartEdit(btn) {
       if (field === 'amount') {
         var digits = v.replace(/[^0-9]/g, '');
         it.amount = digits ? parseInt(digits, 10) : null;
+        if (!digits) it.vary = true;
       } else {
         var nm = v.replace(/\s+/g, ' ').trim().slice(0, 40);
         if (nm) it.name = nm;
@@ -1740,7 +2457,7 @@ function fbDelete(id) {
 
 /* ── 추가 · 붙여넣기로 한 번에 ─────────────── */
 function fbAddOne() {
-  var dEl = $("fbDay"), nEl = $("fbName"), aEl = $("fbAmount"), msg = $("fbAddMsg");
+  var dEl = $("fbDay"), nEl = $("fbName"), aEl = $("fbAmount"), vEl = $("fbVar"), msg = $("fbAddMsg");
   if (!dEl || !nEl || !aEl) return;
   var name = nEl.value.replace(/\s+/g, ' ').trim().slice(0, 40);
   if (!name) {
@@ -1751,13 +2468,15 @@ function fbAddOne() {
   var day = parseInt(dEl.value.replace(/[^0-9]/g, ''), 10);
   if (!(day >= 1 && day <= 31)) day = 1;
   var digits = aEl.value.replace(/[^0-9]/g, '');
-  var amount = digits ? parseInt(digits, 10) : null;
-  FB.items.push({ id: fbId(), day: day, name: name, amount: amount });
+  var vary = !!(vEl && vEl.checked);
+  var amount = (vary || !digits) ? null : parseInt(digits, 10);
+  FB.items.push({ id: fbId(), day: day, name: name, amount: amount, vary: vary || !digits });
   fbSave(); fbRender();
   nEl.value = ''; aEl.value = '';
+  if (vEl) vEl.checked = false;
   if (msg) {
     msg.className = 'fbmsg';
-    msg.textContent = name + ' 추가했어요' + (amount == null ? ' · 금액은 나중에 넣어도 돼요' : '');
+    msg.textContent = name + ' 추가했어요' + (amount == null ? ' · 금액은 나중에 넣어도 돼요(변동)' : '');
   }
   try { nEl.focus(); } catch (e) {}
 }
@@ -1786,11 +2505,12 @@ function fbParseBulk(text) {
         if (amount != null) t = t.slice(0, mNum.index).trim();
       }
     }
+    var mVar = /(?:변동|미정|모름)$/.test(t);
     t = t.replace(/\s*(?:변동|미정|모름)$/, '').trim();
     if (!t) return;
     if (day == null) { day = 1; noDay++; }
     if (!(day >= 1 && day <= 31)) day = 1;
-    out.push({ id: fbId(), day: day, name: t.slice(0, 40), amount: amount });
+    out.push({ id: fbId(), day: day, name: t.slice(0, 40), amount: amount, vary: mVar || amount == null });
   });
   return { items: out, noDay: noDay };
 }
@@ -1838,6 +2558,7 @@ function fixedBillsHTML() {
         '<label class="fbpi"><input id="fbAmount" inputmode="numeric" maxlength="12" placeholder="금액 (모르면 비워두기)" aria-label="금액"></label>' +
         '<button class="fbbtn solid" type="button" id="fbAddSave">추가</button>' +
       '</div>' +
+      '<label class="fbchk"><input type="checkbox" id="fbVar"><span>금액이 매달 달라져요(변동)</span></label>' +
       '<div class="fbmsg" id="fbAddMsg" role="status" aria-live="polite"></div>' +
     '</div>' +
     '<div class="fbpanel" id="fbBulk" hidden>' +
@@ -1846,8 +2567,52 @@ function fixedBillsHTML() {
         '<span class="fbmsg" id="fbBulkMsg" role="status" aria-live="polite"></span></div>' +
       '<div class="fbnote">줄바꿈이나 쉼표로 나누고 결제일을 ‘25일’처럼 앞에 적어 주세요. 금액이 매달 달라지면 ‘변동’이라고 적거나 비워두면 미정으로 들어가요.</div>' +
     '</div>' +
-    '<div class="fbfoot">체크는 이번 달에만 적용되고 다음 달 1일부터 다시 미완료로 시작해요. 이름이나 금액을 누르면 그 자리에서 고칠 수 있어요.</div>' +
+    '<div class="fbfoot">체크는 이번 달에만 적용되고 다음 달 1일부터 다시 미완료로 시작해요. 이름이나 금액을 누르면 그 자리에서 고치고, <b>1일</b> 같은 결제일을 누르면 날짜도 바꿀 수 있어요.</div>' +
   '</div>';
+}
+
+function fbToggleVary(id) {
+  var it = fbItem(id);
+  if (!it) return;
+  it.vary = !it.vary;
+  fbSave(); fbRender();
+}
+/* ‘1일’ 같은 결제일을 누르면 그 날짜에 묶인 항목들의 날짜를 바꿉니다. */
+function fbStartDayEdit(btn) {
+  if (!btn || !btn.parentNode) return;
+  var grp = btn.closest ? btn.closest('.fbgroup') : null;
+  if (!grp) return;
+  var ids = [];
+  Array.prototype.forEach.call(grp.querySelectorAll('.fbrow'), function (r) {
+    var id = r.getAttribute('data-id');
+    if (id) ids.push(id);
+  });
+  if (!ids.length) return;
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.className = 'fbdayin';
+  inp.maxLength = 2;
+  inp.setAttribute('inputmode', 'numeric');
+  inp.setAttribute('aria-label', '결제일 (일)');
+  inp.value = String(parseInt(btn.textContent, 10) || 1);
+  var finish = function (keep) {
+    if (!inp.parentNode) return;
+    inp.onblur = null;
+    var day = parseInt(String(inp.value).replace(/[^0-9]/g, ''), 10);
+    if (keep && day >= 1 && day <= 31) {
+      ids.forEach(function (id) { var it = fbItem(id); if (it) it.day = day; });
+      fbSave();
+    }
+    fbRender();
+  };
+  inp.onkeydown = function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+  };
+  inp.onblur = function () { finish(true); };
+  btn.parentNode.replaceChild(inp, btn);
+  inp.focus();
+  try { inp.select(); } catch (e) {}
 }
 
 function fixedInit() {
@@ -1859,6 +2624,9 @@ function fixedInit() {
     var row = t.closest ? t.closest('.fbrow') : null;
     if (t.closest && t.closest('.fbcheck') && row) { fbToggle(row.getAttribute('data-id')); return; }
     if (t.closest && t.closest('.fbdel') && row) { fbDelete(row.getAttribute('data-id')); return; }
+    if (t.closest && t.closest('[data-vary]') && row) { fbToggleVary(row.getAttribute('data-id')); return; }
+    var dh = t.closest ? t.closest('[data-dayedit]') : null;
+    if (dh) { fbStartDayEdit(dh); return; }
     var ed = t.closest ? t.closest('[data-edit]') : null;
     if (ed && row) fbStartEdit(ed);
   });
@@ -3712,40 +4480,6 @@ function billsStore() {
   if (!state.bills[due] || typeof state.bills[due] !== "object") state.bills[due] = {};
   return state.bills[due];
 }
-function renderBills() {
-  if (!DATA || !DATA.bills) return;
-  var box = billsStore();
-  var items = DATA.bills.items || [];
-  var paid = 0;
-  items.forEach(function (c) {
-    var row = document.querySelector('.bill[data-bill="' + c.id + '"]');
-    if (!row) return;
-    var on = !!box[c.id];
-    if (on) paid++;
-    row.classList.toggle("paid", on);
-    row.setAttribute("aria-pressed", on ? "true" : "false");
-    var sw = row.querySelector(".sw");
-    if (sw) {
-      sw.classList.toggle("on", on);
-      sw.setAttribute("aria-checked", on ? "true" : "false");
-    }
-  });
-  var tag = $("billTag");
-  if (tag) {
-    var all = items.length > 0 && paid === items.length;
-    tag.textContent = all ? "출금 완료" : ((DATA.bills.tag || "출금 예정") + (paid ? " · " + paid + "/" + items.length : ""));
-    tag.className = "tag" + (all ? " done" : " hot");
-  }
-  var foot = $("billFoot");
-  if (foot) {
-    foot.textContent = items.length && paid === items.length
-      ? items.length + "건 모두 출금 완료로 표시했어요. 이 브라우저에 저장돼요."
-      : (paid
-          ? paid + "건 출금 완료 · " + (items.length - paid) + "건 남음. 체크는 이 브라우저에 저장돼요."
-          : (DATA.bills.note || ""));
-  }
-}
-
 /* ── 할 일 · 구매 목록 ─────────────────────── */
 var undoData = null, undoTimer = null;
 function hideUndo() {
@@ -3912,25 +4646,11 @@ function bindPage(d) {
     if (last && last.scrollIntoView) last.scrollIntoView({ block: "nearest" });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".bill"), function (row) {
-    var toggle = function (e) {
-      if (e) e.preventDefault();
-      var id = row.getAttribute("data-bill");
-      if (!id) return;
-      var box = billsStore();
-      if (box[id]) delete box[id]; else box[id] = true;
-      save(); renderBills();
-    };
-    row.addEventListener("click", toggle);
-    row.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") toggle(e);
-    });
-  });
-
   $("lockBtn").addEventListener("click", lockNow);
 
   renderMeds();
-  renderBills();
+  billsInit();
+  moneyInit();
   fixedInit();
   renderItems();
   periodInit();
