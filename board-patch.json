@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-19 06:00",
+  "updated": "2026-12-19 13:30",
   "date": "2026년 12월 19일 토요일",
   "weather": {
     "place": "화성시 봉담읍",
@@ -80,6 +80,24 @@
         { "name": "마트킹초이스/마트김 4g*16", "unitPrice": 4580, "qty": 1, "amount": 4580 },
         { "name": "깐양파 2입", "unitPrice": 2250, "qty": 1, "amount": 2250 },
         { "name": "수입앞다리살/제육볶음용", "unitPrice": 13390, "qty": 1, "amount": 13390 }
+      ]
+    },
+    {
+      "id": "rcpt_20261219_easybuy",
+      "date": "2026-12-19",
+      "store": "이지바이 봉담점",
+      "total": 74000,
+      "items": [
+        { "name": "참프레 닭다리살 구이 600g", "unitPrice": 8900, "qty": 2, "amount": 17800 },
+        { "name": "꿀밤고구마 1봉", "unitPrice": 6980, "qty": 1, "amount": 6980 },
+        { "name": "삼립 촉촉한우유식빵 330g", "unitPrice": 3450, "qty": 1, "amount": 3450 },
+        { "name": "깐마늘킹(국내산) 170g", "unitPrice": 3480, "qty": 1, "amount": 3480 },
+        { "name": "생물삼치", "unitPrice": 8800, "qty": 1, "amount": 8800 },
+        { "name": "깐대파", "unitPrice": 1980, "qty": 1, "amount": 1980 },
+        { "name": "아사히생맥주캔 340ml 묶음(6)", "unitPrice": 19680, "qty": 1, "amount": 19680 },
+        { "name": "카누 마일드 9g(미니) 10T", "unitPrice": 3350, "qty": 1, "amount": 3350 },
+        { "name": "농심 인기스낵기획팩(새꿀바감2) 2", "unitPrice": 4580, "qty": 1, "amount": 4580 },
+        { "name": "오리온 최고스낵 4묶음 170g", "unitPrice": 3900, "qty": 1, "amount": 3900 }
       ]
     }
   ],
