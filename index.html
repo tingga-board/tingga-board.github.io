@@ -909,6 +909,39 @@
   }
   .cp-meal input::placeholder { color: #C6B69C; font-weight: 600; }
   .cp-meal:focus-within { border-color: #DDBE8F; box-shadow: 0 0 0 3px rgba(201,139,60,.13); }
+  /* 일차별 메뉴 리스트 */
+  .cp-ml { margin-top: 8px; padding: 7px 10px 9px; background: #FDF8EF; border: 1px solid #F1E5D2; border-radius: 13px; }
+  .cp-mlhead { display: flex; align-items: center; gap: 7px; padding: 1px 0 2px; }
+  .cp-mlname { font-size: 11px; font-weight: 800; color: #8E5F1C; letter-spacing: -.1px; }
+  .cp-mlhead .cp-cnt { margin-left: auto; }
+  .cp-mrow {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto 26px; align-items: center; gap: 6px; padding: 6px 0;
+  }
+  .cp-mrow + .cp-mrow { border-top: 1px dashed #F0E2CE; }
+  .cp-mrow .cp-mtxt {
+    white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; word-break: break-word;
+    font-size: 13px; padding: 2px 0;
+  }
+  .cp-mmeal {
+    font: inherit; font-size: 11px; font-weight: 800; color: #8E5F1C; letter-spacing: -.2px;
+    background-color: #FBF0DA; border: 1px solid #F2E0BD; border-radius: 8px;
+    min-height: 28px; padding: 4px 17px 4px 6px; cursor: pointer; max-width: 78px;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9782F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 4px center; background-size: 10px;
+  }
+  .cp-mmeal:focus-visible { outline: 2px solid #C98B3C; outline-offset: 2px; }
+  .cp-mempty { font-size: 11.5px; color: #B0A08A; padding: 5px 1px 2px; line-height: 1.5; }
+  .cp-madd { margin-top: 7px; }
+  .cp-add select {
+    flex: none; font: inherit; font-size: 12px; font-weight: 800; color: #8E5F1C; letter-spacing: -.2px;
+    background-color: #FBF0DA; border: 1px solid #F2E0BD; border-radius: 10px;
+    padding: 8px 19px 8px 7px; cursor: pointer; max-width: 80px;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9782F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 5px center; background-size: 11px;
+  }
+  .cp-add select:focus { outline: none; border-color: #DDBE8F; box-shadow: 0 0 0 3px rgba(201,139,60,.13); }
 
   /* ── 영수증 탭 (상품별 최저가 비교 · 영수증별 내역) ────────── */
   .rc-sub { font-size: 11.5px; color: #A4937A; margin: -8px 0 14px; line-height: 1.55; letter-spacing: -.1px; }
@@ -2739,6 +2772,20 @@ function campCleanList(arr) {
   });
   return out;
 }
+function campCleanMenuList(arr) {
+  var out = [], seen = {};
+  (Array.isArray(arr) ? arr : []).forEach(function (it) {
+    if (!it || typeof it !== "object") return;
+    var text = campText(it.text, 40);
+    if (!text) return;
+    var id = typeof it.id === "string" && it.id ? it.id.slice(0, 24) : campId();
+    if (seen[id]) id = campId();
+    seen[id] = true;
+    var meal = campMealValid(it.meal) ? it.meal : "b";
+    out.push({ id: id, text: text, meal: meal });
+  });
+  return out;
+}
 /* 저장된 값을 읽을 때마다 모양을 다듬는다. 모르는 값은 버리고 빈 칸을 채운다. */
 function campClean(raw) {
   raw = raw && typeof raw === "object" ? raw : {};
@@ -2747,14 +2794,17 @@ function campClean(raw) {
     v: 1,
     fridge: { cold: campCleanList(f.cold), frozen: campCleanList(f.frozen) },
     pack: campCleanList(raw.pack),
-    menu: {}
+    menu: {},
+    menuList: {}
   };
   var m = raw.menu && typeof raw.menu === "object" ? raw.menu : {};
+  var ml = raw.menuList && typeof raw.menuList === "object" ? raw.menuList : {};
   CAMP_DAYS.forEach(function (day) {
     var src = m[day.id] && typeof m[day.id] === "object" ? m[day.id] : {};
     var rec = {};
     CAMP_MEALS.forEach(function (meal) { rec[meal.id] = campText(src[meal.id], 60); });
     out.menu[day.id] = rec;
+    out.menuList[day.id] = campCleanMenuList(ml[day.id]);
   });
   return out;
 }
@@ -2777,6 +2827,10 @@ function campList(id) {
   if (id === "cold") return CAMP.fridge.cold;
   if (id === "frozen") return CAMP.fridge.frozen;
   return null;
+}
+function campMealValid(id) {
+  for (var i = 0; i < CAMP_MEALS.length; i++) if (CAMP_MEALS[i].id === id) return true;
+  return false;
 }
 
 /* ── 화면 ─────────────────────────────────── */
@@ -2844,6 +2898,39 @@ function campPackHTML() {
   '</div>';
 }
 
+function campMealOpts(sel) {
+  return CAMP_MEALS.map(function (m) {
+    return '<option value="' + m.id + '"' + (m.id === sel ? ' selected' : '') + '>' + m.label.replace(/\s+/g, '') + '</option>';
+  }).join("");
+}
+function campMRowHTML(dayId, it, idx, total) {
+  return '<div class="cp-mrow" data-mday="' + dayId + '" data-mid="' + esc(it.id) + '">' +
+    '<select class="cp-mmeal" data-mmeal="1" aria-label="' + esc(it.text) + ' 끼니 고르기">' + campMealOpts(it.meal) + '</select>' +
+    '<button class="fbname cp-mtxt" type="button" data-medit="1" aria-label="' + esc(it.text) + ', 내용 고치기">' + esc(it.text) + '</button>' +
+    '<span class="cp-move">' +
+      '<button class="cp-mv" type="button" data-mv="-1" aria-label="' + esc(it.text) + ' 위로 이동"' +
+        (idx === 0 ? ' disabled' : '') + '>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>' +
+      '<button class="cp-mv" type="button" data-mv="1" aria-label="' + esc(it.text) + ' 아래로 이동"' +
+        (idx === total - 1 ? ' disabled' : '') + '>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
+    '</span>' +
+    '<button class="fbdel cp-mdel" type="button" aria-label="' + esc(it.text) + ' 삭제">&times;</button>' +
+  '</div>';
+}
+function campMenuListHTML(dayId, dayLabel) {
+  return '<div class="cp-ml">' +
+    '<div class="cp-mlhead"><span class="cp-mlname">메뉴 리스트</span>' +
+      '<span class="cp-cnt none" id="cpMLCnt-' + dayId + '">0개</span></div>' +
+    '<div id="cpMList-' + dayId + '"></div>' +
+    '<form class="cp-add cp-madd" data-madd="' + dayId + '">' +
+      '<select id="cpMSel-' + dayId + '" aria-label="' + dayLabel + ' 끼니 고르기" autocomplete="off">' + campMealOpts("b") + '</select>' +
+      '<input id="cpMIn-' + dayId + '" maxlength="40" placeholder="메뉴 이름" aria-label="' + dayLabel + ' 메뉴 리스트에 추가" autocomplete="off">' +
+      '<button class="fbbtn solid" type="submit">추가</button>' +
+    '</form>' +
+  '</div>';
+}
+
 function campMenuHTML() {
   var days = CAMP_DAYS.map(function (day) {
     var meals = CAMP_MEALS.map(function (m) {
@@ -2853,7 +2940,8 @@ function campMenuHTML() {
     }).join("");
     return '<div class="cp-day"><div class="cp-dhead"><span class="cp-dname">' + day.label + '</span>' +
       '<span class="cp-dmeta" id="cpDayMeta-' + day.id + '"></span></div>' +
-      '<div class="cp-meals">' + meals + '</div></div>';
+      '<div class="cp-meals">' + meals + '</div>' +
+      campMenuListHTML(day.id, day.label) + '</div>';
   }).join("");
   return '<div class="card wide" id="campMenu">' +
     '<div class="card-head mid"><span class="hicon emoji">🍽️</span><h3>3일 캠핑 메뉴</h3>' +
@@ -2863,7 +2951,7 @@ function campMenuHTML() {
     '<div class="fbundo" id="cpMenuUndo"><span id="cpMenuUndoTxt"></span>' +
       '<button type="button" id="cpMenuUndoBtn">되돌리기</button></div>' +
     '<div class="fbacts"><button class="fbbtn" type="button" id="cpMenuClear">메뉴 전체 비우기</button></div>' +
-    '<div class="fbfoot">칸을 눌러 바로 적으면 자동으로 저장돼요. 캠핑이 끝나면 <b>메뉴 전체 비우기</b>로 다음 메뉴를 적어요.</div>' +
+    '<div class="fbfoot">칸에 바로 적거나 아래 메뉴 리스트에 끼니를 골라 더해요. 메뉴 이름을 누르면 고치고 ▲ ▼ 로 순서를 바꿔요. 캠핑이 끝나면 <b>메뉴 전체 비우기</b>로 다음 메뉴를 적어요.</div>' +
   '</div>';
 }
 
@@ -2910,17 +2998,28 @@ function campMenuFilled(dayId) {
   CAMP_MEALS.forEach(function (m) { if (rec[m.id]) n++; });
   return n;
 }
+function campMenuListCount(dayId) {
+  return CAMP && CAMP.menuList && CAMP.menuList[dayId] ? CAMP.menuList[dayId].length : 0;
+}
 function campRenderMenuTag() {
   if (!CAMP) return;
-  var n = 0;
-  CAMP_DAYS.forEach(function (day) { n += campMenuFilled(day.id); });
+  var n = 0, m = 0;
+  CAMP_DAYS.forEach(function (day) { n += campMenuFilled(day.id); m += campMenuListCount(day.id); });
   var tag = $("cpMenuTag");
-  if (tag) { tag.textContent = n ? n + "/12칸 적음" : "비어 있음"; tag.className = "tag" + (n ? "" : ""); }
+  if (tag) {
+    var parts = [];
+    if (n) parts.push(n + "/12칸");
+    if (m) parts.push("메뉴 " + m + "개");
+    tag.textContent = parts.length ? parts.join(" · ") : "비어 있음";
+    tag.className = "tag" + (n ? "" : "");
+  }
   var clr = $("cpMenuClear");
-  if (clr) clr.disabled = !n;
+  if (clr) clr.disabled = !(n || m);
   CAMP_DAYS.forEach(function (day) {
-    var meta = $("cpDayMeta-" + day.id), f = campMenuFilled(day.id);
-    if (meta) meta.textContent = f ? f + "/4칸" : "";
+    var meta = $("cpDayMeta-" + day.id), f = campMenuFilled(day.id), l = campMenuListCount(day.id);
+    var s = f ? f + "/4칸" : "";
+    if (l) s += (s ? " · " : "") + "메뉴 " + l + "개";
+    if (meta) meta.textContent = s;
   });
 }
 function campRenderMenu() {
@@ -2934,11 +3033,27 @@ function campRenderMenu() {
   });
   campRenderMenuTag();
 }
+function campRenderMenuList(dayId) {
+  if (!CAMP) return;
+  var box = $("cpMList-" + dayId);
+  if (!box) return;
+  var list = CAMP.menuList[dayId] || [];
+  box.innerHTML = list.length
+    ? list.map(function (it, i) { return campMRowHTML(dayId, it, i, list.length); }).join("")
+    : '<div class="cp-mempty">아직 더한 메뉴가 없어요. 아래에서 끼니를 골라 더해 보세요.</div>';
+  var cnt = $("cpMLCnt-" + dayId);
+  if (cnt) { cnt.textContent = list.length + "개"; cnt.className = "cp-cnt" + (list.length ? "" : " none"); }
+  campRenderMenuTag();
+}
+function campRenderMenuLists() {
+  CAMP_DAYS.forEach(function (day) { campRenderMenuList(day.id); });
+}
 function campRenderAll() {
   campRenderList("cold");
   campRenderList("frozen");
   campRenderList("pack");
   campRenderMenu();
+  campRenderMenuLists();
 }
 
 /* ── 체크 · 고치기 · 지우기 ─────────────────── */
@@ -3012,6 +3127,72 @@ function campAdd(listId, form) {
   campSave(); campRenderList(listId);
   try { inp.focus(); } catch (e) {}
 }
+/* ── 일차별 메뉴 리스트: 추가 · 고치기 · 순서 · 지우기 ── */
+function campMenuListFind(dayId, id) {
+  var list = CAMP && CAMP.menuList ? CAMP.menuList[dayId] : null;
+  if (!list) return null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function campMenuListAdd(dayId, form) {
+  var list = CAMP && CAMP.menuList ? CAMP.menuList[dayId] : null;
+  if (!list || !form) return;
+  var inp = form.querySelector("input"), sel = form.querySelector("select");
+  if (!inp) return;
+  var text = campText(inp.value, 40);
+  if (!text) { try { inp.focus(); } catch (e) {} return; }
+  if (list.length >= 60) return;
+  var meal = sel && campMealValid(sel.value) ? sel.value : "b";
+  list.push({ id: campId(), text: text, meal: meal });
+  inp.value = "";
+  campSave(); campRenderMenuList(dayId);
+  try { inp.focus(); } catch (e) {}
+}
+function campMenuListMove(dayId, id, dir) {
+  var list = CAMP && CAMP.menuList ? CAMP.menuList[dayId] : null;
+  if (!list || (dir !== 1 && dir !== -1)) return;
+  var i = -1;
+  for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
+  if (i < 0) return;
+  var j = i + dir;
+  if (j < 0 || j >= list.length) return;
+  var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+  campSave(); campRenderMenuList(dayId);
+}
+function campMenuListDelete(dayId, id) {
+  var list = CAMP && CAMP.menuList ? CAMP.menuList[dayId] : null;
+  if (!list) return;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id !== id) continue;
+    list.splice(i, 1);
+    campSave(); campRenderMenuList(dayId);
+    return;
+  }
+}
+function campMenuListStartEdit(btn, dayId, id) {
+  var it = campMenuListFind(dayId, id);
+  if (!it || !btn.parentNode) return;
+  var inp = document.createElement("input");
+  inp.type = "text";
+  inp.className = "fbnamein";
+  inp.maxLength = 40;
+  inp.value = it.text;
+  inp.setAttribute("aria-label", it.text + " 내용 고치기");
+  var finish = function (keep) {
+    if (!inp.parentNode) return;
+    inp.onblur = null;
+    var v = campText(inp.value, 40);
+    if (keep && v) it.text = v;
+    campSave(); campRenderMenuList(dayId);
+  };
+  inp.onkeydown = function (e) {
+    if (e.key === "Enter") { e.preventDefault(); finish(true); }
+    else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+  };
+  inp.onblur = function () { finish(true); };
+  btn.parentNode.replaceChild(inp, btn);
+  try { inp.focus(); inp.select(); } catch (e) {}
+}
 function campResetChecks(scope) {
   if (!CAMP) return;
   if (scope === "fridge") {
@@ -3038,23 +3219,29 @@ function campHideMenuUndo() {
 function campClearMenu() {
   if (!CAMP) return;
   var any = false;
-  CAMP_DAYS.forEach(function (day) { if (campMenuFilled(day.id)) any = true; });
+  CAMP_DAYS.forEach(function (day) {
+    if (campMenuFilled(day.id) || campMenuListCount(day.id)) any = true;
+  });
   if (!any) return;
-  var backup = {};
+  var backup = { menu: {}, list: {} };
   CAMP_DAYS.forEach(function (day) {
     var rec = CAMP.menu[day.id] || {}, cp = {};
     CAMP_MEALS.forEach(function (m) { cp[m.id] = rec[m.id] || ""; });
-    backup[day.id] = cp;
+    backup.menu[day.id] = cp;
+    backup.list[day.id] = (CAMP.menuList[day.id] || []).map(function (it) {
+      return { id: it.id, text: it.text, meal: it.meal };
+    });
   });
   CAMP_UNDO = backup;
   CAMP_DAYS.forEach(function (day) {
     CAMP.menu[day.id] = {};
     CAMP_MEALS.forEach(function (m) { CAMP.menu[day.id][m.id] = ""; });
+    CAMP.menuList[day.id] = [];
   });
-  campSave(); campRenderMenu();
+  campSave(); campRenderMenu(); campRenderMenuLists();
   var box = $("cpMenuUndo"), txt = $("cpMenuUndoTxt");
   if (box) {
-    if (txt) txt.textContent = "3일 메뉴를 비웠어요";
+    if (txt) txt.textContent = "3일 메뉴와 메뉴 리스트를 비웠어요";
     box.classList.add("show");
     clearTimeout(CAMP_UNDO_T);
     CAMP_UNDO_T = setTimeout(campHideMenuUndo, 8000);
@@ -3063,16 +3250,30 @@ function campClearMenu() {
 function campUndoMenu() {
   if (!CAMP_UNDO || !CAMP) return;
   CAMP_DAYS.forEach(function (day) {
-    if (CAMP_UNDO[day.id]) CAMP.menu[day.id] = CAMP_UNDO[day.id];
+    if (CAMP_UNDO.menu && CAMP_UNDO.menu[day.id]) CAMP.menu[day.id] = CAMP_UNDO.menu[day.id];
+    if (CAMP_UNDO.list && CAMP_UNDO.list[day.id]) CAMP.menuList[day.id] = CAMP_UNDO.list[day.id];
   });
   campHideMenuUndo();
-  campSave(); campRenderMenu();
+  campSave(); campRenderMenu(); campRenderMenuLists();
 }
 
 /* ── 입력·클릭 연결 ─────────────────────────── */
 function campClick(e) {
   var t = e.target;
   if (!t || !t.closest) return;
+  var mrow = t.closest(".cp-mrow");
+  if (mrow) {
+    var mday = mrow.getAttribute("data-mday"), mid = mrow.getAttribute("data-mid");
+    var mmv = t.closest(".cp-mv");
+    if (mmv) {
+      if (mmv.disabled) return;
+      campMenuListMove(mday, mid, parseInt(mmv.getAttribute("data-mv"), 10));
+      return;
+    }
+    if (t.closest(".cp-mdel")) { campMenuListDelete(mday, mid); return; }
+    if (t.closest(".cp-mtxt")) { campMenuListStartEdit(t.closest(".cp-mtxt"), mday, mid); return; }
+    return;
+  }
   var row = t.closest(".cp-row");
   if (row) {
     var listId = row.getAttribute("data-list"), id = row.getAttribute("data-id");
@@ -3092,9 +3293,25 @@ function campClick(e) {
   if (t.closest("#cpMenuClear")) { campClearMenu(); return; }
   if (t.closest("#cpMenuUndoBtn")) { campUndoMenu(); return; }
 }
+function campChange(e) {
+  var t = e.target;
+  if (!t || !t.getAttribute || t.getAttribute("data-mmeal") !== "1") return;
+  var mrow = t.closest ? t.closest(".cp-mrow") : null;
+  if (!mrow) return;
+  var it = campMenuListFind(mrow.getAttribute("data-mday"), mrow.getAttribute("data-mid"));
+  if (!it || !campMealValid(t.value)) return;
+  it.meal = t.value;
+  campSave();
+}
 function campSubmit(e) {
   var f = e.target;
   if (!f || !f.getAttribute) return;
+  var mday = f.getAttribute("data-madd");
+  if (mday) {
+    e.preventDefault();
+    campMenuListAdd(mday, f);
+    return;
+  }
   var listId = f.getAttribute("data-add");
   if (!listId) return;
   e.preventDefault();
@@ -3127,6 +3344,7 @@ function campInit() {
   var pane = $("pane-camp");
   if (!pane) return;
   pane.addEventListener("click", campClick);
+  pane.addEventListener("change", campChange);
   pane.addEventListener("submit", campSubmit);
   pane.addEventListener("input", campInput);
   pane.addEventListener("focusout", campBlur);
