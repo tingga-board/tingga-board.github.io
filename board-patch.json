@@ -99,6 +99,17 @@
         { "name": "농심 인기스낵기획팩(새꿀바감2) 2", "unitPrice": 4580, "qty": 1, "amount": 4580 },
         { "name": "오리온 최고스낵 4묶음 170g", "unitPrice": 3900, "qty": 1, "amount": 3900 }
       ]
+    },
+    {
+      "id": "rcpt_20261224_easybuy",
+      "date": "2026-12-24",
+      "store": "이지바이 봉담점",
+      "total": 77160,
+      "items": [
+        { "name": "안심신선마트킹특란킹 30구", "unitPrice": 5980, "qty": 2, "amount": 11960 },
+        { "name": "맛있는딸기(팩) 1팩", "unitPrice": 12800, "qty": 5, "amount": 64000 },
+        { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 2, "amount": 1200 }
+      ]
     }
   ],
   "apply": {
