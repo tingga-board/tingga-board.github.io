@@ -110,6 +110,17 @@
         { "name": "맛있는딸기(팩) 1팩", "unitPrice": 12800, "qty": 5, "amount": 64000 },
         { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 2, "amount": 1200 }
       ]
+    },
+    {
+      "id": "rcpt_20261225_easybuy",
+      "date": "2026-12-25",
+      "store": "이지바이 봉담점",
+      "total": 16490,
+      "items": [
+        { "name": "사조/부산어묵실속사각 300g", "unitPrice": 3090, "qty": 1, "amount": 3090 },
+        { "name": "맛있는딸기(팩) 1팩", "unitPrice": 12800, "qty": 1, "amount": 12800 },
+        { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 1, "amount": 600 }
+      ]
     }
   ],
   "apply": {
