@@ -121,6 +121,19 @@
         { "name": "맛있는딸기(팩) 1팩", "unitPrice": 12800, "qty": 1, "amount": 12800 },
         { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 1, "amount": 600 }
       ]
+    },
+    {
+      "id": "rcpt_20261225_easybuy_pm",
+      "date": "2026-12-25",
+      "store": "이지바이 봉담점",
+      "total": 69660,
+      "items": [
+        { "name": "카스캔 464ml*8", "unitPrice": 16800, "qty": 1, "amount": 16800 },
+        { "name": "사세/버팔로 윙 1kg", "unitPrice": 20800, "qty": 1, "amount": 20800 },
+        { "name": "사세 버팔로 봉먹고다리먹고 410g", "unitPrice": 8480, "qty": 1, "amount": 8480 },
+        { "name": "한입생막창 500g", "unitPrice": 10800, "qty": 1, "amount": 10800 },
+        { "name": "한돈 대패삼겹살 100g", "unitPrice": 12780, "qty": 1, "amount": 12780 }
+      ]
     }
   ],
   "apply": {
