@@ -584,6 +584,7 @@
         </div>
         <button class="switch" id="guide" type="button" role="switch" aria-checked="true" aria-label="원형 가이드"><span></span></button>
       </div>
+      <p class="note">미리보기 화면에는 가운데와 간격을 잡기 쉽게 격자무늬가 함께 보여요. 저장 이미지(PNG)에는 격자 없이 바탕색만 들어가요.</p>
     </section>
 
     <section class="card" id="defaultFontsCard">
@@ -1326,6 +1327,82 @@
   /* ================= 그리기 ================= */
   var hitBoxes = [];        /* 미리보기에서 손가락이 어느 문구를 잠았는지 */
 
+  /* ---------- 미리보기 격자무늬 ----------
+     글자를 놓고 가운데·수평·수직을 잡기 쉽도록 화면 미리보기에만
+     은은한 모눈(가로세로 12칸 · 3칸마다 조금 진한 선 · 가운데 십자선)을 깐다.
+     바탕색을 무엇으로 바꿔도 격자는 그 위에 따라 보이고,
+     저장하는 1080 PNG 에는 격자 없이 바탕색만 들어간다. */
+  var GRID_DIVS = 12;
+
+  function gridTone(bg) {
+    var r = 146, g = 122, b = 100;            /* 밝은 바탕: 따뜻한 회갈색 선 */
+    var dark = false;
+    var m = /^#([0-9a-fA-F]{6})$/.exec(String(bg == null ? '' : bg));
+    if (m) {
+      var n = parseInt(m[1], 16);
+      var lum = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+      if (lum < 140) { r = 255; g = 250; b = 240; dark = true; }   /* 초코처럼 어두운 바탕: 밝은 선 */
+    }
+    return { r: r, g: g, b: b, dark: dark };
+  }
+
+  function drawPreviewGrid(c, W, H, bg) {
+    if (!bg) return;                          /* 투명 바탕은 지금처럼 체크무늬로 보여 준다 */
+    var t = gridTone(bg);
+    var k = t.dark ? 0.8 : 1;                 /* 어두운 바탕에선 밝은 선을 조금 더 옅게 */
+    var scale = 1;
+    try {
+      var tm = c.getTransform ? c.getTransform() : null;
+      if (tm && tm.a) scale = tm.a;           /* 화면 배율(dpr)·저장 배율 */
+    } catch (e) {}
+    var px = 1 / scale;                       /* 기기 1픽셀 두께 */
+    var half = px / 2;
+    function ink(a) { return 'rgba(' + t.r + ',' + t.g + ',' + t.b + ',' + Math.round(a * k * 1000) / 1000 + ')'; }
+    function snap(v) { return Math.round(v * scale) / scale + half; }
+    var i, p;
+
+    c.save();
+    c.lineCap = 'butt';
+
+    /* 옅은 보조선 */
+    c.beginPath();
+    c.lineWidth = px;
+    c.strokeStyle = ink(0.14);
+    for (i = 1; i < GRID_DIVS; i++) {
+      if (i % 3 === 0) continue;
+      p = snap(i * W / GRID_DIVS);
+      c.moveTo(p, 0); c.lineTo(p, H);
+      p = snap(i * H / GRID_DIVS);
+      c.moveTo(0, p); c.lineTo(W, p);
+    }
+    c.stroke();
+
+    /* 3칸마다 조금 진한 선 (가운데는 따로) */
+    c.beginPath();
+    c.lineWidth = px * 2;
+    c.strokeStyle = ink(0.20);
+    for (i = 3; i < GRID_DIVS; i += 3) {
+      if (i * 2 === GRID_DIVS) continue;
+      p = snap(i * W / GRID_DIVS);
+      c.moveTo(p, 0); c.lineTo(p, H);
+      p = snap(i * H / GRID_DIVS);
+      c.moveTo(0, p); c.lineTo(W, p);
+    }
+    c.stroke();
+
+    /* 가운데 세로·가로 중심선 */
+    c.beginPath();
+    c.lineWidth = px * 2;
+    c.strokeStyle = ink(0.30);
+    p = snap(W / 2);
+    c.moveTo(p, 0); c.lineTo(p, H);
+    p = snap(H / 2);
+    c.moveTo(0, p); c.lineTo(W, p);
+    c.stroke();
+
+    c.restore();
+  }
+
   function renderScene(c, W, H, showGuide, preview) {
     c.save();
     c.clearRect(0, 0, W, H);
@@ -1347,6 +1424,9 @@
       c.stroke();
       c.setLineDash([]);
     }
+
+    /* 화면 미리보기에만 격자무늬 (저장 PNG 엔 넣지 않는다) */
+    if (preview) drawPreviewGrid(c, W, H, state.bg);
 
     var lay = layoutAll();
     var boxes = [];
