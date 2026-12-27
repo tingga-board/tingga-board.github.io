@@ -134,6 +134,20 @@
         { "name": "한입생막창 500g", "unitPrice": 10800, "qty": 1, "amount": 10800 },
         { "name": "한돈 대패삼겹살 100g", "unitPrice": 12780, "qty": 1, "amount": 12780 }
       ]
+    },
+    {
+      "id": "rcpt_20261227_easybuy_am",
+      "date": "2026-12-27",
+      "store": "이지바이 봉담점",
+      "total": 42210,
+      "items": [
+        { "name": "카스캔 464ml*8", "unitPrice": 16800, "qty": 1, "amount": 16800 },
+        { "name": "깐마늘킹(국내산) 170g", "unitPrice": 3480, "qty": 1, "amount": 3480 },
+        { "name": "삼진/미니어묵꼬치 290g", "unitPrice": 4950, "qty": 1, "amount": 4950 },
+        { "name": "새송이버섯 1봉/2봉", "unitPrice": 1740, "qty": 2, "amount": 3480 },
+        { "name": "맛있는딸기(팩) 1팩", "unitPrice": 12900, "qty": 1, "amount": 12900 },
+        { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 1, "amount": 600 }
+      ]
     }
   ],
   "apply": {
