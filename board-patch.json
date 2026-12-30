@@ -148,6 +148,22 @@
         { "name": "맛있는딸기(팩) 1팩", "unitPrice": 12900, "qty": 1, "amount": 12900 },
         { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 1, "amount": 600 }
       ]
+    },
+    {
+      "id": "rcpt_20261230_easybuy_am",
+      "date": "2026-12-30",
+      "store": "이지바이 봉담점",
+      "total": 34270,
+      "items": [
+        { "name": "안심신선마트킹특란킹 30구", "unitPrice": 4980, "qty": 1, "amount": 4980 },
+        { "name": "재사용봉투 20L 1매", "unitPrice": 600, "qty": 1, "amount": 600 },
+        { "name": "한돈 생목살 100g", "unitPrice": 4780, "qty": 1, "amount": 4780 },
+        { "name": "한돈 생목살 100g", "unitPrice": 4480, "qty": 1, "amount": 4480 },
+        { "name": "한돈 생목살 100g", "unitPrice": 4470, "qty": 1, "amount": 4470 },
+        { "name": "CJ/햇반*100%현미로지은밥 130g*3", "unitPrice": 3880, "qty": 1, "amount": 3880 },
+        { "name": "오뚜기/열라면 120g*5", "unitPrice": 4280, "qty": 1, "amount": 4280 },
+        { "name": "딸기", "unitPrice": 6800, "qty": 1, "amount": 6800 }
+      ]
     }
   ],
   "apply": {
