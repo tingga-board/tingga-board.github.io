@@ -863,7 +863,7 @@
   }
   .cp-cnt.none { color: #B3A48E; background: #FBF7EF; border-color: #EFE6D6; }
   .cp-row { display: grid; grid-template-columns: 25px 1fr 26px; align-items: center; gap: 9px; padding: 7px 0; }
-  .cp-row.pack { grid-template-columns: 25px minmax(0, 1fr) auto 26px; gap: 7px; }
+  .cp-row.pack { grid-template-columns: 32px 25px minmax(0, 1fr) auto 26px; gap: 5px; }
   .cp-row + .cp-row { border-top: 1px solid #F8F1E4; }
   .cp-row .fbname { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.42; word-break: break-word; }
   .cp-row.done .fbname { color: #4E6B43; text-decoration: line-through; text-decoration-color: #CBD8C2; }
@@ -878,6 +878,28 @@
   .cp-mv:active:not(:disabled) { transform: translateY(1px); }
   .cp-mv:focus-visible { outline: 2px solid #C98B3C; outline-offset: 2px; }
   .cp-mv:disabled { opacity: .28; cursor: default; }
+  /* 챙겨갈 리스트: 왼쪽 손잡이를 잡아 위아래로 끌어 순서 바꾸기 */
+  .cp-drag {
+    width: 32px; height: 38px; margin: -4px 0; padding: 0; flex: none;
+    display: grid; place-items: center; cursor: grab;
+    background: transparent; border: 0; border-radius: 10px; color: #C4B49C;
+    -webkit-appearance: none; -webkit-touch-callout: none;
+    touch-action: none; -ms-touch-action: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  .cp-drag svg { width: 16px; height: 16px; display: block; pointer-events: none; }
+  .cp-drag:active, .cp-drag.holding { background: #FBF0DA; color: #8E5F1C; }
+  .cp-drag:focus-visible { outline: 2px solid #C98B3C; outline-offset: 2px; }
+  #cpList-pack.cp-sorting { position: relative; }
+  .cp-row.cp-dragging {
+    position: relative; z-index: 6; pointer-events: none;
+    background: #FFFBF2; border-radius: 12px; opacity: .96; border-top-color: transparent;
+    box-shadow: 0 10px 24px rgba(122, 88, 35, .22), 0 1px 0 rgba(255, 255, 255, .9) inset;
+    will-change: transform;
+  }
+  .cp-row.cp-dragging .cp-drag { cursor: grabbing; background: #FBF0DA; color: #8E5F1C; }
+  .cp-row.cp-drag-ghost { transition: transform .16s cubic-bezier(.2, .7, .3, 1); will-change: transform; }
+  body.cp-dragging-active { -webkit-user-select: none; user-select: none; }
   .cp-empty { font-size: 12px; color: #B0A08A; padding: 9px 2px 3px; line-height: 1.6; }
   .cp-add { display: flex; align-items: center; gap: 7px; margin-top: 9px; }
   .cp-add input {
@@ -2852,8 +2874,14 @@ function campMoveHTML(listId, it, idx, total) {
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
   '</span>';
 }
+var CAMP_GRIP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+function campDragHTML(listId, it) {
+  if (listId !== "pack") return "";
+  return '<button class="cp-drag" type="button" data-drag="1" aria-label="' + esc(it.text) + ' 위아래로 끌어 순서 바꾸기" title="위아래로 끌어 순서 바꾸기">' + CAMP_GRIP_SVG + '</button>';
+}
 function campRowHTML(listId, it, idx, total) {
   return '<div class="cp-row' + (listId === "pack" ? ' pack' : '') + (it.done ? ' done' : '') + '" data-list="' + listId + '" data-id="' + esc(it.id) + '">' +
+    campDragHTML(listId, it) +
     '<button class="fbcheck' + (it.done ? ' on' : '') + '" type="button" role="checkbox" aria-checked="' + (it.done ? 'true' : 'false') +
       '" aria-label="' + esc(it.text) + (listId === 'pack' ? ' 챙김' : ' 사용') + ' 표시">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l4.9 4.9 9.9-10.4"/></svg></button>' +
@@ -2901,7 +2929,7 @@ function campPackHTML() {
       '<button class="fbbtn solid" type="submit">추가</button>' +
     '</form>' +
     '<div class="fbacts"><button class="fbbtn" type="button" id="cpPackReset">체크 전체 해제</button></div>' +
-    '<div class="fbfoot">이름을 누르면 고칠 수 있고, ▲ ▼ 로 순서를 바꿔요. 다음 캠핑을 준비할 때 <b>체크 전체 해제</b>를 눌러 주세요.</div>' +
+    '<div class="fbfoot">이름을 누르면 고칠 수 있어요. 왼쪽 손잡이를 위아래로 끌거나 ▲ ▼ 로 순서를 바꿔요. 다음 캠핑을 준비할 때 <b>체크 전체 해제</b>를 눌러 주세요.</div>' +
   '</div>';
 }
 
@@ -3092,6 +3120,152 @@ function campMove(listId, id, dir) {
   if (j < 0 || j >= list.length) return;
   var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
   campSave(); campRenderList(listId);
+}
+/* ── 챙겨갈 리스트: 손잡이를 끌어 순서 바꾸기 (터치·마우스 공통) ── */
+var CAMP_DRAG = null;
+function campDragReset() {
+  var d = CAMP_DRAG;
+  if (!d) return;
+  CAMP_DRAG = null;
+  window.removeEventListener("pointermove", campDragMove, true);
+  window.removeEventListener("pointerup", campDragEnd, true);
+  window.removeEventListener("pointercancel", campDragEnd, true);
+  window.removeEventListener("touchmove", campDragTouch, true);
+  window.removeEventListener("blur", campDragAbort);
+  document.body.classList.remove("cp-dragging-active");
+  if (d.box) d.box.classList.remove("cp-sorting");
+  if (d.h) d.h.classList.remove("holding");
+  if (d.row) {
+    d.row.classList.remove("cp-dragging");
+    d.row.style.transform = "";
+    d.row.style.webkitTransform = "";
+  }
+  (d.rows || []).forEach(function (r) {
+    r.classList.remove("cp-drag-ghost");
+    r.style.transform = "";
+    r.style.webkitTransform = "";
+  });
+}
+function campDragTouch(e) {
+  if (CAMP_DRAG && CAMP_DRAG.active && e.cancelable) e.preventDefault();
+}
+function campDragAbort() {
+  if (!CAMP_DRAG) return;
+  var was = CAMP_DRAG.active;
+  campDragReset();
+  if (was) campRenderList("pack");
+}
+function campDragStart(e) {
+  if (!CAMP || !e || e.button > 0 || e.isPrimary === false) return;
+  var h = e.target && e.target.closest ? e.target.closest(".cp-drag") : null;
+  if (!h) return;
+  var row = h.closest(".cp-row");
+  if (!row || row.getAttribute("data-list") !== "pack") return;
+  if (CAMP_DRAG) campDragReset();
+  var box = row.parentNode;
+  var arr = box ? box.querySelectorAll(".cp-row") : [];
+  var rows = [];
+  for (var i = 0; i < arr.length; i++) rows.push(arr[i]);
+  if (rows.length < 2) return;
+  var idx = rows.indexOf(row);
+  if (idx < 0) return;
+  if (e.cancelable) e.preventDefault();
+  var sy = window.pageYOffset || 0;
+  var tops = rows.map(function (r) {
+    var b = r.getBoundingClientRect();
+    return { top: b.top + sy, bottom: b.bottom + sy, h: b.height };
+  });
+  CAMP_DRAG = {
+    id: row.getAttribute("data-id"), box: box, row: row, rows: rows, rects: tops,
+    from: idx, to: idx, h: h, pid: e.pointerId, y0: e.clientY, x0: e.clientX,
+    docY0: e.clientY + sy, active: false, height: tops[idx].h
+  };
+  try { h.setPointerCapture(e.pointerId); } catch (er) {}
+  window.addEventListener("pointermove", campDragMove, { passive: false, capture: true });
+  window.addEventListener("pointerup", campDragEnd, true);
+  window.addEventListener("pointercancel", campDragEnd, true);
+  window.addEventListener("touchmove", campDragTouch, { passive: false, capture: true });
+  window.addEventListener("blur", campDragAbort);
+}
+function campDragMove(e) {
+  var d = CAMP_DRAG;
+  if (!d) return;
+  if (e.pointerId != null && d.pid != null && e.pointerId !== d.pid) return;
+  if (e.cancelable) e.preventDefault();
+  var cy = (window.pageYOffset || 0);
+  var dy = (e.clientY + cy) - d.docY0;
+  if (!d.active) {
+    if (Math.abs(e.clientY - d.y0) < 4 && Math.abs(e.clientX - d.x0) < 4) return;
+    d.active = true;
+    d.box.classList.add("cp-sorting");
+    d.h.classList.add("holding");
+    d.row.classList.add("cp-dragging");
+    document.body.classList.add("cp-dragging-active");
+    d.rows.forEach(function (r) { if (r !== d.row) r.classList.add("cp-drag-ghost"); });
+  }
+  d.row.style.transform = "translateY(" + dy + "px) scale(1.02)";
+  d.row.style.webkitTransform = d.row.style.transform;
+  /* 끌고 있는 항목의 가운데가 다른 항목들의 어느 가운데를 지났는지로 놓일 자리를 정한다 */
+  var r0 = d.rects[d.from];
+  var center = (r0.top + r0.bottom) / 2 + dy;
+  var to = 0;
+  for (var i = 0; i < d.rows.length; i++) {
+    if (i === d.from) continue;
+    var rc = d.rects[i];
+    if ((rc.top + rc.bottom) / 2 < center) to++;
+  }
+  if (to === d.to) return;
+  d.to = to;
+  var shift = d.height;
+  for (var j = 0; j < d.rows.length; j++) {
+    if (j === d.from) continue;
+    var off = 0;
+    if (to > d.from) { if (j > d.from && j <= to) off = -shift; }
+    else if (to < d.from) { if (j >= to && j < d.from) off = shift; }
+    var tr = off ? "translateY(" + off + "px)" : "";
+    d.rows[j].style.transform = tr;
+    d.rows[j].style.webkitTransform = tr;
+  }
+}
+function campDragEnd(e) {
+  var d = CAMP_DRAG;
+  if (!d) return;
+  if (e && e.pointerId != null && d.pid != null && e.pointerId !== d.pid) return;
+  if (e && e.type === "pointercancel") d.to = d.from;
+  var active = d.active, from = d.from, to = d.to, id = d.id, pid = d.pid, h = d.h;
+  try { if (h && h.releasePointerCapture && pid != null) h.releasePointerCapture(pid); } catch (er) {}
+  campDragReset();
+  if (!active) return;
+  if (to === from) { campRenderList("pack"); return; }
+  var list = campList("pack");
+  if (!list) return;
+  var i = -1;
+  for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
+  if (i < 0) { campRenderList("pack"); return; }
+  var item = list.splice(i, 1)[0];
+  var j = Math.max(0, Math.min(list.length, to));
+  list.splice(j, 0, item);
+  campSave();
+  campRenderList("pack");
+  try { if (navigator.vibrate) navigator.vibrate(10); } catch (er) {}
+}
+function campKeydown(e) {
+  var t = e.target;
+  if (!t || !t.closest || !t.closest(".cp-drag")) return;
+  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+  var row = t.closest(".cp-row");
+  if (!row || row.getAttribute("data-list") !== "pack") return;
+  var rows = [];
+  var arr = document.querySelectorAll("#cpList-pack .cp-row");
+  for (var i = 0; i < arr.length; i++) rows.push(arr[i]);
+  var idx = rows.indexOf(row);
+  if (idx < 0) return;
+  e.preventDefault();
+  var dir = e.key === "ArrowUp" ? -1 : 1;
+  campMove("pack", row.getAttribute("data-id"), dir);
+  var hs = document.querySelectorAll("#cpList-pack .cp-row .cp-drag");
+  var nh = hs[idx + dir];
+  if (nh) { try { nh.focus(); } catch (er) {} }
 }
 function campStartEdit(btn, listId, id) {
   var it = campFind(listId, id);
@@ -3345,6 +3519,8 @@ function campInit() {
   var pane = $("pane-camp");
   if (!pane) return;
   pane.addEventListener("click", campClick);
+  pane.addEventListener("pointerdown", campDragStart);
+  pane.addEventListener("keydown", campKeydown);
   pane.addEventListener("change", campChange);
   pane.addEventListener("submit", campSubmit);
   pane.addEventListener("input", campInput);
